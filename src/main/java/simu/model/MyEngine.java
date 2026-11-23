@@ -3,68 +3,149 @@ package simu.model;
 import controller.IControllerMtoV;
 import eduni.distributions.Negexp;
 import eduni.distributions.Normal;
-import simu.framework.ArrivalProcess;
-import simu.framework.Clock;
-import simu.framework.Engine;
-import simu.framework.Event;
+import simu.framework.*;
 
 
 public class MyEngine extends Engine {
 	private ArrivalProcess arrivalProcess;
+	private final Map<ServicePointType, ServicePoint> servicePoints = new EnumMap<>(ServicePointType.class);
+	private final Random random = new Random();
+
+	private double probCheckup = 0.40;
+	private double probToothPain = 0.25;
+
+	private int arrivedCount = 0;
+	private int finishedCount = 0;
+	private double totalTimeInClinic = 0;
+	private double totalWaitingTime = 0;
+	private double lastDepartureTime = 0;
+	private final Map<VisitReason, Integer> finishedByReason = new EnumMap<>(VisitReason.class);
+
+	
 
 	public MyEngine(IControllerMtoV controller){ // NEW
+		
 		super(controller); // NEW
+
+		servicePoints.put(ServicePointType.RECEPTION, new ServicePoint("Reception",
+			// we have to dices for payment and registration on one service point
+			new Normal(3, 1, newSeed()),
+			new Normal(2, 0.5, newSeed()),
+			eventList, EventType.DEP_RECEPTION));
 		
-		servicePoints = new ServicePoint[3];
-	
-		servicePoints[0]=new ServicePoint(new Normal(10,6), eventList, EventType.DEP1);
-		servicePoints[1]=new ServicePoint(new Normal(10,10), eventList, EventType.DEP2);
-		servicePoints[2]=new ServicePoint(new Normal(5,3), eventList, EventType.DEP3);
+		servicePoints.put(ServicePointType.XRAY, new ServicePoint("X-ray room",
+			new Normal(8, 4, newSeed()), eventList, EventType.DEP_XRAY));
 		
-		arrivalProcess = new ArrivalProcess(new Negexp(15,5), eventList, EventType.ARR1);
+		servicePoints.put(ServicePointType.HYGIENIST, new ServicePoint("Hygienist",
+			new Normal(25, 25, newSeed()), eventList, EventType.DEP_HYGIENIST));
+		
+		servicePoints.put(ServicePointType.DENTIST, new ServicePoint("Dentist",
+				new Normal(20, 36, newSeed()), eventList, EventType.DEP_DENTIST));
+																	   
+		
+		arrivalProcess = new ArrivalProcess(new Negexp(15, newSeed()), eventList, EventType.ARRIVAL);
+
+		for (VisitReason reason : VisitReason.values()) {
+			finishedByReason.put(reason, 0);
+		}
+	}
+
+	// TODO user can change
+	private long newSeed() {
+		return 1 + Integer.toUnsignedLong(random.nextInt());
 	}
 
 	@Override
-	protected void initialization() {
-		arrivalProcess.generateNext();	 // First arrival in the system
+	protected void initialize() {	// First arrival in the system
+		arrivalProcess.generateNextEvent();
 	}
 
 	@Override
 	protected void runEvent(Event t) {  // B phase events
-		Customer a;
+		switch ((EventType) t.getType()) {
+			case ARRIVAL:
+				// If clinic is closed patient is nor allowed
+				if (Clock.getInstance().getClock() >= getSimulationTime()) {
+					break;
+				}
+				Customer c = new Customer(randomReason());
+				arrivedCount++;
+				servicePoints.get(ServicePointType.RECEPTION).addQueue(c);
+				arrivalProcess.generateNextEvent();
+				break;
+			
+			case DEP_RECEPTION: movePatient(ServicePointType.RECEPTION); break;
+			case DEP_XRAY:      movePatient(ServicePointType.XRAY);      break;
+			case DEP_HYGIENIST: movePatient(ServicePointType.HYGIENIST); break;
+			case DEP_DENTIST:   movePatient(ServicePointType.DENTIST);   break;
+		}
+	}
 
-		switch ((EventType)t.getType()){
-		case ARR1:
-			servicePoints[0].addQueue(new Customer());
-			arrivalProcess.generateNext();
-			controller.visualiseCustomer(); // NEW
-			break;
+	private void movePatient(ServicePointType from) {
+		Customer c = servicePoints.get(from).removeQueue();
+		ServicePointType next = c.nextStop();
+		if (next != null) {
+			servicePoints.get(next).addQueue(c);
+		} else {
+			leaveClinic(c);
+		}
+	}
 
-		case DEP1:
-			a = servicePoints[0].removeQueue();
-			 servicePoints[1].addQueue(a);
-			break;
+	private void leaveClinic(Customer c) {
+		double now = Clock.getInstance().getClock();
+		c.setRemovalTime(now);
+		c.reportResults();
+		finishedCount++;
+		totalTimeInClinic += c.getTimeSpent();
+		totalWaitingTime += c.getTotalWaitingTime();
+		lastDepartureTime = now;
+		finishedByReason.merge(c.getReason(), 1, Integer::sum);
+	}
 
-		case DEP2:
-			a = servicePoints[1].removeQueue();
-			servicePoints[2].addQueue(a);
-			break;
-
-		case DEP3:
-			a = servicePoints[2].removeQueue();
-			a.setRemovalTime(Clock.getInstance().getTime());
-			a.reportResults();
-			break;
-		}	
+	private VisitReason randomReason() {
+		double x = random.nextDouble();
+		if (x < probCheckup) return VisitReason.CHECKUP;
+		if (x < probCheckup + probToothPain) return VisitReason.TOOTH_PAIN;
+		return VisitReason.CLEANING;
 	}
 
 	@Override
-	protected void results() {
-		// OLD text UI
-		//System.out.println("Simulation ended at " + Clock.getInstance().getClock());
-		//System.out.println("Results ... are currently missing");
+	protected void tryCEvents() {
+		for (ServicePoint p : servicePoints.values()) {
+			if (!p.isReserved() && p.isOnQueue()) {
+				p.beginService();
+			}
+		}
+	}
 
-		// NEW GUI
-		controller.showEndTime(Clock.getInstance().getTime());
+	@Override
+	protected boolean simulate() {
+		return !eventList.isEmpty();
+	}
+
+	
+	@Override
+	protected void results() {
+		double totalTime = Math.max(lastDepartureTime, getSimulationTime());
+
+		System.out.println("\n========== SIMULATION RESULTS ==========");
+		System.out.printf("Clinic closed to new patients at: %.1f min%n", getSimulationTime());
+		System.out.printf("Last patient left at:             %.1f min%n", lastDepartureTime);
+		System.out.println("Patients arrived:                 " + arrivedCount);
+		System.out.println("Throughput (patients finished):   " + finishedCount);
+		for (VisitReason reason : VisitReason.values()) {
+			System.out.printf("   %-18s %d%n", reason, finishedByReason.get(reason));
+		}
+		if (finishedCount > 0) {
+			System.out.printf("Average waiting time per patient: %.1f min%n", totalWaitingTime / finishedCount);
+			System.out.printf("Average time in the clinic:       %.1f min%n", totalTimeInClinic / finishedCount);
+		}
+
+		System.out.println("\nService point        services  avg wait  max queue  utilization");
+		for (ServicePoint p : servicePoints.values()) {
+			System.out.printf("%-20s %8d  %8.1f  %9d  %10.1f%%%n",
+					p.getName(), p.getServed(), p.getAverageWaitingTime(),
+					p.getMaxQueueLength(), p.getUtilization(totalTime) * 100);
+		}
 	}
 }
