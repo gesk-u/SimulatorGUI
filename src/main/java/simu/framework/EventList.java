@@ -19,6 +19,8 @@ public class EventList {
 	public double getNextTime(){
 		return lista.peek().getTime();
 	}
-	
-	
+
+	public boolean isEmpty() {
+		return lista.isEmpty();
+	}
 }

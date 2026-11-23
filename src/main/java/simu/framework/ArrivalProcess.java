@@ -13,8 +13,8 @@ public class ArrivalProcess {
 		this.type = type;
 	}
 
-	public void generateNext() {
-		Event t = new Event(type, Clock.getInstance().getTime() + generator.sample());
+	public void generateNextEvent() {
+		Event t = new Event(type, Clock.getInstance().getClock() + generator.sample());
 		eventList.add(t);
 	}
 

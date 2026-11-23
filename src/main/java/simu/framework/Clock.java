@@ -1,11 +1,11 @@
 package simu.framework;
 
 public class Clock {
-	private double time;
+	private double clock;
 	private static Clock instance;
 	
 	private Clock(){
-		time = 0;
+		clock = 0;
 	}
 	
 	public static Clock getInstance(){
@@ -15,11 +15,11 @@ public class Clock {
 		return instance;
 	}
 	
-	public void setTime(double time){
-		this.time = time;
+	public void setClock(double clock){
+		this.clock = clock;
 	}
 
-	public double getTime(){
-		return time;
+	public double getClock(){
+		return clock;
 	}
 }

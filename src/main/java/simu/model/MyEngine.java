@@ -5,6 +5,11 @@ import eduni.distributions.Negexp;
 import eduni.distributions.Normal;
 import simu.framework.*;
 
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Random;
+
+
 
 public class MyEngine extends Engine {
 	private ArrivalProcess arrivalProcess;
@@ -22,7 +27,6 @@ public class MyEngine extends Engine {
 	private final Map<VisitReason, Integer> finishedByReason = new EnumMap<>(VisitReason.class);
 
 	
-
 	public MyEngine(IControllerMtoV controller){ // NEW
 		
 		super(controller); // NEW
@@ -56,7 +60,7 @@ public class MyEngine extends Engine {
 	}
 
 	@Override
-	protected void initialize() {	// First arrival in the system
+	protected void  initialization() {	// First arrival in the system
 		arrivalProcess.generateNextEvent();
 	}
 
@@ -72,6 +76,7 @@ public class MyEngine extends Engine {
 				arrivedCount++;
 				servicePoints.get(ServicePointType.RECEPTION).addQueue(c);
 				arrivalProcess.generateNextEvent();
+				controller.visualiseCustomer();
 				break;
 			
 			case DEP_RECEPTION: movePatient(ServicePointType.RECEPTION); break;
@@ -126,6 +131,7 @@ public class MyEngine extends Engine {
 	
 	@Override
 	protected void results() {
+		controller.showEndTime(lastDepartureTime);
 		double totalTime = Math.max(lastDepartureTime, getSimulationTime());
 
 		System.out.println("\n========== SIMULATION RESULTS ==========");

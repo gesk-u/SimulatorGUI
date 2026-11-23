@@ -1,7 +1,6 @@
 package simu.framework;
 
 import controller.IControllerMtoV;
-import simu.model.ServicePoint;
 
 public abstract class Engine extends Thread implements IEngine {  // NEW DEFINITIONS
 	private double simulationTime = 0;	// time when the simulation will be stopped
@@ -9,12 +8,12 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 	private Clock clock;				// in order to simplify the code (clock.getClock() instead Clock.getInstance().getClock())
 	
 	protected EventList eventList;
-	protected ServicePoint[] servicePoints;
 	protected IControllerMtoV controller; // NEW
 
 	public Engine(IControllerMtoV controller) {	// NEW
 		this.controller = controller;  			// NEW
 		clock = Clock.getInstance();
+		clock.setClock(0);						// Clock is a singleton, reset it for every new simulation
 		eventList = new EventList();
 		/* Service Points are created in simu.model-package's class who is inheriting the Engine class */
 	}
@@ -22,6 +21,10 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 	@Override
 	public void setSimulationTime(double time) {
 		simulationTime = time;
+	}
+
+	protected double getSimulationTime() {
+		return simulationTime;
 	}
 	
 	@Override // NEW
@@ -40,7 +43,7 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 
 		while (simulate()){
 			delay(); // NEW
-			clock.setTime(currentTime());
+			clock.setClock(currentTime());
 			runBEvents();
 			tryCEvents();
 		}
@@ -49,16 +52,8 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 	}
 	
 	private void runBEvents() {
-		while (eventList.getNextTime() == clock.getTime()){
+		while (!eventList.isEmpty() && eventList.getNextTime() == clock.getClock()){
 			runEvent(eventList.remove());
-		}
-	}
-
-	private void tryCEvents() {    // define protected, if you want to overwrite
-		for (ServicePoint p: servicePoints){
-			if (!p.isReserved() && p.isOnQueue()){
-				p.beginService();
-			}
 		}
 	}
 
@@ -66,9 +61,9 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 		return eventList.getNextTime();
 	}
 	
-	private boolean simulate() {
-		Trace.out(Trace.Level.INFO, "Time is: " + clock.getTime());
-		return clock.getTime() < simulationTime;
+	protected boolean simulate() {
+		Trace.out(Trace.Level.INFO, "Time is: " + clock.getClock());
+		return clock.getClock() < simulationTime;
 	}
 
 	private void delay() { // NEW
@@ -82,5 +77,6 @@ public abstract class Engine extends Thread implements IEngine {  // NEW DEFINIT
 
 	protected abstract void initialization(); 	// Defined in simu.model-package's class who is inheriting the Engine class
 	protected abstract void runEvent(Event t);	// Defined in simu.model-package's class who is inheriting the Engine class
+	protected abstract void tryCEvents();		// Defined in simu.model-package's class who is inheriting the Engine class
 	protected abstract void results(); 			// Defined in simu.model-package's class who is inheriting the Engine class
 }
