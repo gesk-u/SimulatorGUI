@@ -1,49 +1,135 @@
 package simu.model;
 
 import eduni.distributions.ContinuousGenerator;
-import simu.framework.Clock;
-import simu.framework.Event;
-import simu.framework.EventList;
-
 import java.util.LinkedList;
+import simu.framework.*;
 
-// TODO:
-// Service Point functionalities & calculations (+ variables needed) and reporting to be implemented
+/**
+ * Service Point implements the functionalities, calculations and reporting.
+ *
+ * TODO: This must be modified to actual implementation. Things to be added:
+ *     - functionalities of the service point
+ *     - measurement variables added
+ *     - getters to obtain measurement values
+ *
+ * Service point has a queue where customers are waiting to be serviced.
+ * Service point simulated the servicing time using the given random number generator which
+ * generated the given event (customer serviced) for that time.
+ *
+ * Service point collects measurement parameters.
+ */
 public class ServicePoint {
-	private LinkedList<Customer> jono = new LinkedList<Customer>(); // Data Structure used
+	private LinkedList<Customer> queue = new LinkedList<>(); // Data Structure used
 	private ContinuousGenerator generator;
+	private ContinuousGenerator paymentGenerator;
 	private EventList eventList;
 	private EventType eventTypeScheduled;
-	//Queuestrategy strategy; // option: ordering of the customer
+	//Queuestrategy strategy; // option: ordering of the customer ???????
 	private boolean reserved = false;
+	private final String name;
+	private int served = 0;
+	private double totalWaitingTime = 0;
+	private double totalBusyTime = 0;
+	private int maxQueueLength = 0;
 
-	public ServicePoint(ContinuousGenerator generator, EventList tapahtumalista, EventType tyyppi){
-		this.eventList = tapahtumalista;
+	/**
+	 * Create the service point with a waiting queue.
+	 *
+	 * @param generator Random number generator for service time simulation
+	 * @param eventList Simulator event list, needed for the insertion of service ready event
+	 * @param type Event type for the service end event
+	 */
+	public ServicePoint(String name, ContinuousGenerator generator, EventList eventList, EventType type){
+		this(name, generator, null, eventList, type);
+	}
+
+	public ServicePoint(String name, ContinuousGenerator generator, ContinuousGenerator paymentGenerator,
+						EventList eventList, EventType type){
+		this.name = name;
+		this.eventList = eventList;
 		this.generator = generator;
-		this.eventTypeScheduled = tyyppi;
-				
+		this.paymentGenerator = paymentGenerator;
+		this.eventTypeScheduled = type;
 	}
 
-	public void addQueue(Customer a){   // First customer at the queue is always on the service
-		jono.add(a);
+	/**
+	 * Add a customer to the service point queue.
+	 *
+	 * @param a Customer to be queued
+	 */
+	public void addQueue(Customer a) {	// The first customer of the queue is always in service
+		a.setQueueStart(Clock.getInstance().getClock());
+		queue.add(a);
+		maxQueueLength = Math.max(maxQueueLength, queue.size() - 1);
 	}
 
-	public Customer removeQueue(){		// Remove serviced customer
+	/**
+	 * Remove customer from the waiting queue.
+	 * Here we calculate also the appropriate measurement values.
+	 *
+	 * @return Customer retrieved from the waiting queue
+	 */
+	public Customer removeQueue() {		// Remove serviced customer
 		reserved = false;
-		return jono.poll();
+		served++;
+		return queue.poll();
 	}
 
-	public void beginService() {  		// Begins a new service, customer is on the queue during the service
+	/**
+	 * Begins a new service, customer is on the queue during the service
+	 *
+	 * Inserts a new event to the event list when the service should be ready.
+	 */
+	public void beginService() {		// Begins a new service, customer is on the queue during the service
+		Customer c = queue.peek();
+		Trace.out(Trace.Level.INFO, "Starting a new service at " + name + " for the customer #" + c.getId());
+
+		double wait = Clock.getInstance().getClock() - c.getQueueStart();
+		c.addWaitingTime(wait);
+		totalWaitingTime += wait;
+
 		reserved = true;
-		double serviceTime = generator.sample();
-		eventList.add(new Event(eventTypeScheduled, Clock.getInstance().getTime()+serviceTime));
+		ContinuousGenerator g = (paymentGenerator != null && c.isLastStop()) ? paymentGenerator : generator;
+		double sample = g.sample();
+		if (Double.isNaN(sample) || Double.isInfinite(sample)) {
+			throw new IllegalStateException("Invalid service time at " + name + ": " + sample
+					+ " (check the distribution parameters and seed)");
+		}
+		double serviceTime = Math.max(0, sample);
+
+		totalBusyTime += serviceTime;
+		eventList.add(new Event(eventTypeScheduled, Clock.getInstance().getClock() + serviceTime));
 	}
 
+	/**
+	 * Check whether the service point is busy
+	 *
+	 * @return logical value indicating service state
+	 */
 	public boolean isReserved(){
 		return reserved;
 	}
 
+	/**
+	 * Check whether there is customers on the waiting queue
+	 *
+	 * @return logival value indicating queue status
+	 */
 	public boolean isOnQueue(){
-		return jono.size() != 0;
+		return !queue.isEmpty();
+	}
+
+	public String getName() { return name; }
+	public int getServed() { return served; }
+	public double getTotalBusyTime() { return totalBusyTime; }
+	public double getTotalWaitingTime() { return totalWaitingTime; }
+	public int getMaxQueueLength() { return maxQueueLength; }
+
+	public double getAverageWaitingTime() {
+		return served == 0 ? 0 : totalWaitingTime / served;
+	}
+
+	public double getUtilization(double totalTime) {
+		return totalTime <= 0 ? 0 : totalBusyTime / totalTime;
 	}
 }
