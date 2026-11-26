@@ -4,12 +4,14 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import view.clinic.ClinicPlanSetup;
+import view.frame.IllustratedFrame;
 import view.sidebar.Sidebar;
 
 /** The main part of the Set up screen: heading, short text and the clinic plan. */
 public class SetupScreen extends VBox {
 
     private final ClinicPlanSetup plan = new ClinicPlanSetup();
+    private final IllustratedFrame frame = new IllustratedFrame();
 
     public SetupScreen() {
         getStyleClass().add("screen");
@@ -25,12 +27,16 @@ public class SetupScreen extends VBox {
         VBox heading = new VBox(4, title, text);
         heading.getStyleClass().add("page-heading");
 
-        // the plan is 752 px wide in the design, centred
-        plan.setMaxWidth(752);
-        VBox planBox = new VBox(plan);
-        planBox.setAlignment(Pos.TOP_CENTER);
+        // the plan sits inside the illustrated frame, and the frame is centred
+        frame.setPlan(plan);
+        VBox frameBox = new VBox(frame);
+        frameBox.setAlignment(Pos.TOP_CENTER);
 
-        getChildren().addAll(heading, planBox);
+        getChildren().addAll(heading, frameBox);
+    }
+
+    public IllustratedFrame getFrame() {
+        return frame;
     }
 
     public ClinicPlanSetup getPlan() {

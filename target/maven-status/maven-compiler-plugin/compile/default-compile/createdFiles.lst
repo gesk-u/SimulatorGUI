@@ -18,6 +18,7 @@ eduni\distributions\LogNormal.class
 view\clinic\ClinicPlanSetup.class
 simu\model\VisitReason.class
 Main.class
+view\frame\FrameSprite.class
 simu\framework\Trace$Level.class
 eduni\distributions\Erlang.class
 eduni\distributions\Pascal.class
@@ -57,6 +58,7 @@ simu\framework\ArrivalProcess.class
 view\SimulatorGUI.class
 eduni\distributions\Logistic.class
 eduni\distributions\Beta.class
+view\frame\IllustratedFrame.class
 simu\framework\IEventType.class
 eduni\distributions\SeedGenerator.class
 eduni\distributions\Generator.class

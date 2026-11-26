@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -71,7 +72,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			});
 
 			//CENTER: main screen
-			ClinicPlanSetup clinic = new ClinicPlanSetup();
+			SetupScreen setupScreen = new SetupScreen();
+			ClinicPlanSetup clinic = setupScreen.getPlan(); // the plan inside the frame
+
+			// the frame is taller than many screens, so the main part can scroll
+			ScrollPane center = new ScrollPane(setupScreen);
+			center.setFitToWidth(true);
 
 
 			// startButton = new Button();
@@ -135,9 +141,8 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	        //Scene scene = new Scene(hBox);
 			BorderPane root = new BorderPane();
 			root.setLeft(sidebar);
-			root.setCenter(clinic);
-			root.setCenter(new SetupScreen());
-			Scene scene = new Scene(root, 1280, 800);
+			root.setCenter(center);
+			Scene scene = new Scene(root, 1300, 800); // 300 sidebar + 964 frame + scroll bar
 			
 			scene.getStylesheets().add(
 				Assets.class.getResource("/css/clinic.css").toExternalForm());
