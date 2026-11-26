@@ -14,6 +14,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import simu.framework.Trace;
 import simu.framework.Trace.Level;
+import view.clinic.ClinicPlanSetup;
+import view.screen.SetupScreen;
 import view.sidebar.SetupSidebar;
 import view.sidebar.Sidebar;
 import view.theme.Assets;
@@ -28,11 +30,9 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private TextField time;
 	private TextField delay;
 	private Label results;
-	private Label timeLabel;
-	private Label delayLabel;
-	private Label resultLabel;
+
 	
-	private Button startButton;
+	private Button sideButton;
 	private Button slowButton;
 	private Button speedUpButton;
 
@@ -47,7 +47,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	@Override
 	public void start(Stage primaryStage) {
-		 Assets.loadFonts();
+		Assets.loadFonts();
 		// UI creation
 		try {
 			primaryStage.setOnCloseRequest(t -> {
@@ -61,6 +61,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			SetupSidebar sidebar = new SetupSidebar();
 			time = sidebar.getSimuTime();
 			delay = sidebar.getSimuDelay();
+			
 
 			Button sideButton = sidebar.getStartButton();
 			sideButton.setOnAction(event -> {
@@ -68,6 +69,10 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				sideButton.setText(Sidebar.spaced("SEE THE RESULTS"));
 				//TODO implement 1)final change 2)goes to results when clicked
 			});
+
+			//CENTER: main screen
+			ClinicPlanSetup clinic = new ClinicPlanSetup();
+
 
 			// startButton = new Button();
 			// startButton.setText("Start simulation");
@@ -130,6 +135,8 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	        //Scene scene = new Scene(hBox);
 			BorderPane root = new BorderPane();
 			root.setLeft(sidebar);
+			root.setCenter(clinic);
+			root.setCenter(new SetupScreen());
 			Scene scene = new Scene(root, 1280, 800);
 			
 			scene.getStylesheets().add(

@@ -44,8 +44,17 @@ C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\Cus
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\EventType.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\MyEngine.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\ServicePoint.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\ServicePointType.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\simu\model\VisitReason.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\clinic\ClinicPlan.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\clinic\ClinicPlanSetup.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\clinic\ToothIcon.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\ISimulatorUI.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\IVisualisation.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\screen\SetupScreen.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\sidebar\SetupSidebar.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\sidebar\Sidebar.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\SimulatorGUI.java
+C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\theme\Assets.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\Visualisation.java
 C:\Users\atkac\Desktop\Projects\School\SimulatorGUI\src\main\java\view\Visualisation2.java

@@ -129,3 +129,92 @@
     -fx-background-color: #4A433B;
     -fx-background-insets: 0;
 }
+
+
+/* ===== Main part of the screen ===== */
+
+.screen {
+    -fx-padding: 28px 8px 20px 8px;
+    -fx-spacing: 10px;
+}
+
+.page-heading {
+    -fx-padding: 0 24px 0 24px;
+}
+
+/* "SET UP THE CLINIC" */
+.page-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 34px;
+}
+
+.page-text {
+    -fx-text-fill: #3A3129;
+}
+
+
+/* ===== Clinic plan ===== */
+
+/* Outer wall and corridor floor */
+.plan {
+    -fx-background-color: #E0D4B4;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px;
+}
+
+/* Every room: light floor, space inside */
+.room {
+    -fx-background-color: #FBF6E6;
+    -fx-pref-height: 220px;
+    -fx-min-height: 220px;
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+}
+
+/* Top row: wall on the right and at the bottom */
+.room-top {
+    -fx-border-color: #1B1714;
+    -fx-border-width: 0 4px 4px 0;
+}
+
+/* The last room in the top row has no wall of its own on the right */
+.room-top-last {
+    -fx-border-width: 0 0 4px 0;
+}
+
+/* Reception: wall on the left and at the top */
+.reception {
+    -fx-padding: 20px 24px 20px 24px;
+    -fx-spacing: 14px;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px 0 0 4px;
+}
+
+.corridor {
+    -fx-padding: 16px 24px 16px 24px;
+    -fx-spacing: 8px;
+    -fx-min-height: 123px;
+}
+
+.entrance {
+    -fx-padding: 20px;
+    -fx-pref-height: 220px;
+    -fx-alignment: bottom-left;
+}
+
+.entrance-label,
+.part-title {
+    -fx-font-weight: bold;
+}
+
+/* "X-RAY ROOM", "DENTIST" ... */
+.room-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* "Mean" and "Variance" */
+.room-label {
+    -fx-font-size: 17px;
+    -fx-text-fill: #3A3129;
+}

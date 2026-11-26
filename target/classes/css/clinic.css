@@ -1,0 +1,220 @@
+/* ===== Whole window ===== */
+
+.root {
+    -fx-font-family: "Old Standard TT";
+    -fx-font-size: 18px;
+    -fx-background-color: #EDE4CB;
+    -fx-background-image: url("../images/textures/paper.png");
+    -fx-background-repeat: repeat;
+}
+
+.label {
+    -fx-text-fill: #1B1714;
+}
+
+
+/* ===== Text fields (light boxes with a black border) ===== */
+
+.text-field {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-text-fill: #1B1714;
+    -fx-pref-height: 44px;
+    -fx-padding: 0 12px 0 12px;
+    -fx-background-color: #FBF6E6;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 2px;
+}
+
+/* Red border when you click into a field */
+.text-field:focused {
+    -fx-border-color: #D2553F;
+}
+
+/* Check-up % and Tooth pain % */
+.percent-field {
+    -fx-font-size: 16px;
+    -fx-pref-width: 64px;
+    -fx-max-width: 64px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-alignment: center-right;
+}
+
+
+/* ===== Sidebar ===== */
+
+.side {
+    -fx-pref-width: 330px;
+    -fx-min-width: 330px;
+    -fx-padding: 24px 28px 32px 28px;
+    -fx-background-color: #1E1B18;
+    -fx-background-image: url("../images/textures/grain.png");
+    -fx-background-repeat: repeat;
+
+    /* Two thin light lines along the right edge */
+    -fx-border-color: transparent #F4ECDC transparent transparent,
+                      transparent #F4ECDC transparent transparent;
+    -fx-border-width: 0 1px 0 0, 0 1px 0 0;
+    -fx-border-insets: 0 4px 0 0, 0 8px 0 0;
+}
+
+.side .label {
+    -fx-text-fill: #F4ECDC;
+}
+
+/* "DENTAL CLINIC SIMULATOR" */
+.side-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* "Simulation time (min)" and the other labels above fields */
+.field-label {
+    -fx-font-size: 17px;
+}
+
+/* The part with "REASON FOR VISIT": a thin line above it */
+.side-section {
+    -fx-border-color: #F4ECDC transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-border-insets: -11px 0 0 0;
+}
+
+/* "REASON FOR VISIT" */
+.section-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* The cleaning number, which is calculated, not typed */
+.percent-value {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-pref-width: 64px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-alignment: center-right;
+}
+
+
+/* ===== Start button ===== */
+
+.start-button {
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-pref-height: 52px;
+    -fx-text-fill: #1B1714;
+    -fx-cursor: hand;
+
+    /* light outside, thin dark line 4px in, light inside */
+    -fx-background-color: #F4ECDC, #1B1714, #F4ECDC;
+    -fx-background-insets: 0, 4px, 5px;
+    -fx-background-radius: 0;
+}
+
+.start-button:hover {
+    -fx-text-fill: #F4ECDC;
+    -fx-background-color: #B5442F, #1B1714, #B5442F;
+}
+
+/* While a field is wrong */
+.start-button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: #F4ECDC;
+    -fx-background-color: #4A433B;
+    -fx-background-insets: 0;
+}
+
+
+/* ===== Main part of the screen ===== */
+
+.screen {
+    -fx-padding: 28px 8px 20px 8px;
+    -fx-spacing: 10px;
+}
+
+.page-heading {
+    -fx-padding: 0 24px 0 24px;
+}
+
+/* "SET UP THE CLINIC" */
+.page-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 34px;
+}
+
+.page-text {
+    -fx-text-fill: #3A3129;
+}
+
+
+/* ===== Clinic plan ===== */
+
+/* Outer wall and corridor floor */
+.plan {
+    -fx-background-color: #E0D4B4;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px;
+}
+
+/* Every room: light floor, space inside */
+.room {
+    -fx-background-color: #FBF6E6;
+    -fx-pref-height: 220px;
+    -fx-min-height: 220px;
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+}
+
+/* Top row: wall on the right and at the bottom */
+.room-top {
+    -fx-border-color: #1B1714;
+    -fx-border-width: 0 4px 4px 0;
+}
+
+/* The last room in the top row has no wall of its own on the right */
+.room-top-last {
+    -fx-border-width: 0 0 4px 0;
+}
+
+/* Reception: wall on the left and at the top */
+.reception {
+    -fx-padding: 20px 24px 20px 24px;
+    -fx-spacing: 14px;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px 0 0 4px;
+}
+
+.corridor {
+    -fx-padding: 16px 24px 16px 24px;
+    -fx-spacing: 8px;
+    -fx-min-height: 123px;
+}
+
+.entrance {
+    -fx-padding: 20px;
+    -fx-pref-height: 220px;
+    -fx-alignment: bottom-left;
+}
+
+.entrance-label,
+.part-title {
+    -fx-font-weight: bold;
+}
+
+/* "X-RAY ROOM", "DENTIST" ... */
+.room-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* "Mean" and "Variance" */
+.room-label {
+    -fx-font-size: 17px;
+    -fx-text-fill: #3A3129;
+}
