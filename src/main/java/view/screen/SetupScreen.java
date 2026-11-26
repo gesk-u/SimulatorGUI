@@ -1,38 +1,41 @@
 package view.screen;
 
-import javafx.geometry.Pos;
+import java.io.IOException;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import view.clinic.ClinicPlanSetup;
 import view.frame.IllustratedFrame;
 import view.sidebar.Sidebar;
 
-/** The main part of the Set up screen: heading, short text and the clinic plan. */
+/**
+ * The main part of the Set up screen: heading, short text and the clinic plan.
+ * The layout is in /fxml/SetupScreen.fxml; this class loads it and wires it up.
+ */
 public class SetupScreen extends VBox {
 
-    private final ClinicPlanSetup plan = new ClinicPlanSetup();
-    private final IllustratedFrame frame = new IllustratedFrame();
+    // filled in by FXMLLoader from the fx:id attributes in the FXML
+    @FXML private Label title;
+    @FXML private IllustratedFrame frame;
+    @FXML private ClinicPlanSetup plan;
 
     public SetupScreen() {
-        getStyleClass().add("screen");
+        FXMLLoader loader = new FXMLLoader(SetupScreen.class.getResource("/fxml/SetupScreen.fxml"));
+        loader.setRoot(this);       // <fx:root> becomes this VBox
+        loader.setController(this); // @FXML fields above get filled in
+        try {
+            loader.load();
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not load SetupScreen.fxml", e);
+        }
+    }
 
-        Label title = new Label(Sidebar.spaced("SET UP THE CLINIC"));
-        title.getStyleClass().add("page-title");
-
-        Label text = new Label("Service times are in minutes and follow a normal distribution. "
-                + "Change them in the room they belong to.");
-        text.getStyleClass().add("page-text");
-        text.setWrapText(true);
-
-        VBox heading = new VBox(4, title, text);
-        heading.getStyleClass().add("page-heading");
-
-        // the plan sits inside the illustrated frame, and the frame is centred
-        frame.setPlan(plan);
-        VBox frameBox = new VBox(frame);
-        frameBox.setAlignment(Pos.TOP_CENTER);
-
-        getChildren().addAll(heading, frameBox);
+    /** Called by FXMLLoader once all @FXML fields are set. */
+    @FXML
+    private void initialize() {
+        title.setText(Sidebar.spaced(title.getText()));
     }
 
     public IllustratedFrame getFrame() {

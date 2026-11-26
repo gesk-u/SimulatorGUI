@@ -172,6 +172,22 @@
     -fx-spacing: 20px;
 }
 
+/* Inside a <Room>: the title and the slot under it */
+.room-body {
+    -fx-spacing: 20px;
+}
+
+/* The seat in the corner of a room while running: the patient being served sits here */
+.seat {
+    -fx-pref-width: 66px;
+    -fx-pref-height: 136px;
+    -fx-background-color: #EDE4CB;
+    -fx-background-radius: 24px;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 2px;
+    -fx-border-radius: 24px;
+}
+
 /* Top row: wall on the right and at the bottom */
 .room-top {
     -fx-border-color: #1B1714;
@@ -183,10 +199,13 @@
     -fx-border-width: 0 0 4px 0;
 }
 
-/* Reception: wall on the left and at the top */
+/* Reception: wall on the left and at the top, a bit less space under its title */
+.reception .room-body {
+    -fx-spacing: 14px;
+}
+
 .reception {
     -fx-padding: 20px 24px 20px 24px;
-    -fx-spacing: 14px;
     -fx-border-color: #1B1714;
     -fx-border-width: 4px 0 0 4px;
 }
@@ -218,6 +237,69 @@
 .room-label {
     -fx-font-size: 17px;
     -fx-text-fill: #3A3129;
+}
+
+
+/* ===== Clinic plan while running ===== */
+
+/* A bit less padding, and the title and stats keep clear of the seat on the right (66 + 12) */
+.room.running {
+    -fx-padding: 18px 14px 18px 18px;
+}
+
+.running .room-body {
+    -fx-spacing: 12px;
+    -fx-padding: 0 78px 0 0;
+}
+
+/* Reception keeps its own padding; its seat is on the left (66 + 32) */
+.reception.running {
+    -fx-padding: 20px 24px 20px 24px;
+}
+
+.reception.running .room-body {
+    -fx-padding: 0 0 0 98px;
+}
+
+.reception .seat {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+}
+
+/* "40% busy" */
+.stat-busy {
+    -fx-font-weight: bold;
+}
+
+/* "12 served", "8 min average wait" */
+.stat {
+    -fx-font-size: 17px;
+    -fx-text-fill: #3A3129;
+    -fx-wrap-text: true; /* "21 min average wait" goes onto two lines next to the seat */
+}
+
+/* How busy the room is: a thin bar with a dark outline, filled with stippled sand */
+.busy-bar {
+    -fx-padding: 0;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 1.5px;
+}
+
+.busy-bar > .track {
+    -fx-background-color: #FBF6E6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 4px; /* 8px tall */
+}
+
+.busy-bar > .bar {
+    -fx-background-color: #C9BB97;
+    -fx-background-image: url("../images/textures/stip_dark.png");
+    -fx-background-repeat: repeat;
+    -fx-background-size: 104px 104px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 4px;
 }
 
 

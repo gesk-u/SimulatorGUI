@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- The part every room shares, in every state: the floor, the title and two slots.
+       body: the title, then whatever is written inside <Room> (fields, stats ...)
+       side: the top-right corner, from <side> (the picture in Set up, the seat while running)
+     The side lies on top of the body, so the body can use the full width under it. -->
+<fx:root type="javafx.scene.layout.StackPane" styleClass="room"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- <children> must be written out here: Room's default property is "content" (the slot),
+         so without it these would be put into the slot, which is inside them -->
+    <children>
+        <VBox styleClass="room-body">
+            <Label fx:id="title" styleClass="room-title"/>
+            <VBox fx:id="slot" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- -Infinity = "use the preferred size", so the corner does not stretch over the whole room -->
+        <StackPane fx:id="side" StackPane.alignment="TOP_RIGHT"
+                   maxWidth="-Infinity" maxHeight="-Infinity" pickOnBounds="false"/>
+    </children>
+</fx:root>

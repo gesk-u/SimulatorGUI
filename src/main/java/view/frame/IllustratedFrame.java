@@ -62,7 +62,15 @@ public class IllustratedFrame extends Pane {
         getChildren().addAll(planLayer, artLayer);
     }
 
-    /** Puts a clinic plan inside the frame, replacing the one that was there. */
+    /** The clinic plan inside the frame, or null if there is none yet. */
+    public Region getPlan() {
+        return planLayer.getChildren().isEmpty() ? null : (Region) planLayer.getChildren().get(0);
+    }
+
+    /**
+     * Puts a clinic plan inside the frame, replacing the one that was there.
+     * With getPlan() this is a "plan" property, so FXML can nest it: <IllustratedFrame><plan>...</plan></IllustratedFrame>
+     */
     public void setPlan(Region plan) {
         plan.setPrefWidth(PLAN_WIDTH);
         plan.setMinWidth(PLAN_WIDTH);

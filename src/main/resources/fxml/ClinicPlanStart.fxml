@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import view.clinic.Room?>
+
+<!-- The clinic plan on the Set up screen: every room gets its Mean and Variance fields.
+
+       row 0:  X-ray room | Dentist | Hygienist
+       row 1:  corridor (all 3 columns)
+       row 2:  Entrance   | Reception (2 columns)
+
+     The walls, floors and spacing come from clinic.css (.plan, .room, .room-top ...). -->
+<fx:root type="javafx.scene.layout.GridPane" styleClass="plan"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- 3 equal columns -->
+    <columnConstraints>
+        <ColumnConstraints percentWidth="33.333"/>
+        <ColumnConstraints percentWidth="33.333"/>
+        <ColumnConstraints percentWidth="33.333"/>
+    </columnConstraints>
+
+    <!-- ===== Row 0: X-ray room ===== -->
+    <Room fx:id="xray" title="X-ray room" styleClass="room-top"
+          GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <side>
+            <ImageView fitWidth="50" fitHeight="50" translateY="-12">
+                <Image url="@../images/rooms/xray.png"/>
+            </ImageView>
+        </side>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Mean" styleClass="room-label"/>
+                <TextField fx:id="xrayMean"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Variance" styleClass="room-label"/>
+                <TextField fx:id="xrayVariance"/>
+            </VBox>
+        </HBox>
+    </Room>
+
+    <!-- ===== Row 0: Dentist ===== -->
+    <Room fx:id="dentist" title="Dentist" styleClass="room-top"
+          GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <side>
+            <ImageView fitWidth="50" fitHeight="50" translateY="-12">
+                <Image url="@../images/rooms/mirror.png"/>
+            </ImageView>
+        </side>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Mean" styleClass="room-label"/>
+                <TextField fx:id="dentistMean"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Variance" styleClass="room-label"/>
+                <TextField fx:id="dentistVariance"/>
+            </VBox>
+        </HBox>
+    </Room>
+
+    <!-- ===== Row 0: Hygienist (the outer wall is on its right, so no wall of its own) ===== -->
+    <Room fx:id="hygienist" title="Hygienist" styleClass="room-top, room-top-last"
+          GridPane.columnIndex="2" GridPane.rowIndex="0">
+        <side>
+            <ImageView fitWidth="50" fitHeight="50" translateY="-12">
+                <Image url="@../images/rooms/brush.png"/>
+            </ImageView>
+        </side>
+        <HBox spacing="12">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Mean" styleClass="room-label"/>
+                <TextField fx:id="hygienistMean"/>
+            </VBox>
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Variance" styleClass="room-label"/>
+                <TextField fx:id="hygienistVariance"/>
+            </VBox>
+        </HBox>
+    </Room>
+
+    <!-- ===== Row 1: corridor, 3 columns wide (route lines go here) ===== -->
+    <VBox fx:id="corridor" styleClass="corridor"
+          GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+
+    <!-- ===== Row 2: Entrance ===== -->
+    <VBox styleClass="entrance" GridPane.columnIndex="0" GridPane.rowIndex="2">
+        <Label text="Entrance" styleClass="entrance-label"/>
+    </VBox>
+
+    <!-- ===== Row 2: Reception, 2 columns wide, with Check-in and Payment ===== -->
+    <Room fx:id="reception" title="Reception" styleClass="reception"
+          GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="2">
+        <side>
+            <ImageView fitWidth="50" fitHeight="50" translateY="-12">
+                <Image url="@../images/rooms/bell.png"/>
+            </ImageView>
+        </side>
+        <HBox spacing="28">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Check-in" styleClass="part-title"/>
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Mean" styleClass="room-label"/>
+                        <TextField fx:id="checkInMean"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Variance" styleClass="room-label"/>
+                        <TextField fx:id="checkInVariance"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Payment" styleClass="part-title"/>
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Mean" styleClass="room-label"/>
+                        <TextField fx:id="paymentMean"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Variance" styleClass="room-label"/>
+                        <TextField fx:id="paymentVariance"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </HBox>
+    </Room>
+</fx:root>
