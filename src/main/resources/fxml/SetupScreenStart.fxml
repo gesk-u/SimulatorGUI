@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import view.clinic.ClinicPlanSetup?>
+<?import view.frame.IllustratedFrame?>
+<?import javafx.scene.control.ScrollPane?>
+<?import view.sidebar.SidebarStart?>
+
+<!-- The main part of the Set up screen: heading, short text and the clinic plan.
+     fx:root means "the root is the SetupScreen object that loads this file". -->
+
+
+<fx:root  type="javafx.scene.layout.BorderPane"
+    stylesheets="@../css/clinic.css"
+    xmlns="http://javafx.com/javafx/27.0.1.1" 
+    xmlns:fx="http://javafx.com/fxml/1">
+    <left>
+        <SidebarStart fx:id="sidebar"/>
+    </left>
+   <center>
+      <!-- the frame is taller than many screens, so only this part scrolls; the sidebar stays put -->
+      <ScrollPane fitToWidth="true">
+      <VBox styleClass="screen">
+      
+            <VBox spacing="4" styleClass="page-heading">
+              <!-- SetupScreen spaces the letters out when it loads -->
+              <Label fx:id="title" styleClass="page-title" text="SET UP THE CLINIC" />
+              <Label styleClass="page-text" text="Service times are in minutes and follow a normal distribution. Change them in the room they belong to." wrapText="true" />
+            </VBox>
+      
+                <!-- the plan sits inside the illustrated frame, and the frame is centred -->
+          <VBox alignment="TOP_CENTER">
+              <IllustratedFrame fx:id="frame">
+                  <plan>
+                      <ClinicPlanSetup fx:id="plan" />
+                  </plan>
+              </IllustratedFrame>
+          </VBox>
+      </VBox>
+      </ScrollPane>
+   </center>
+</fx:root>

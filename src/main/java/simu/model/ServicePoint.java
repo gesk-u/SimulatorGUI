@@ -1,7 +1,11 @@
 package simu.model;
 
 import eduni.distributions.ContinuousGenerator;
+
+import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
+
 import simu.framework.*;
 
 /**
@@ -101,6 +105,19 @@ public class ServicePoint {
 		eventList.add(new Event(eventTypeScheduled, Clock.getInstance().getClock() + serviceTime));
 	}
 
+	/** The reason of the patient being served now, or null if the room is free. */
+	public VisitReason getInServiceReason() {
+    	return reserved && !queue.isEmpty() ? queue.getFirst().getReason() : null;
+	}
+
+	/** The reasons of the patients waiting in line, without the one being served. */
+	public List<VisitReason> getWaitingReasons() {
+		List<VisitReason> list = new ArrayList<>();
+		for (int i = reserved ? 1 : 0; i < queue.size(); i++) {   // queue.get(0) is in service while reserved
+			list.add(queue.get(i).getReason());
+		}
+		return list;
+	}
 	/**
 	 * Check whether the service point is busy
 	 *

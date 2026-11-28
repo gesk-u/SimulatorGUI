@@ -121,6 +121,18 @@ public class MyEngine extends Engine {
 				p.beginService();
 			}
 		}
+
+		// the rooms are settled for this moment: show them
+		double now = Clock.getInstance().getClock();
+		for (Map.Entry<ServicePointType, ServicePoint> e : servicePoints.entrySet()) {
+			ServicePoint p = e.getValue();
+			controller.updateRoom(e.getKey(),
+					p.getInServiceReason(),                    // who sits on the seat (or null)
+					p.getWaitingReasons(),                     // who waits in the corridor
+					Math.min(1.0, p.getUtilization(now)),      // busy 0.0–1.0
+					p.getServed(),
+					p.getAverageWaitingTime());
+		}
 	}
 
 	@Override

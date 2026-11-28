@@ -1,5 +1,10 @@
 package view;
 
+import java.util.List;
+
+import simu.model.ServicePointType;
+import simu.model.VisitReason;
+
 public interface ISimulatorUI {
 	// The Controller needs input which is passed to the Engine
 	public double getTime();
@@ -7,6 +12,8 @@ public interface ISimulatorUI {
 	
 	// Controller gives Engine produced results to the UI
 	public void setEndingTime(double time);
+	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+                       double busy, int served, double avgWait);
 	
 	// Controller requires
 	public IVisualisation getVisualisation();

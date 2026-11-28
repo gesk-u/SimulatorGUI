@@ -1,0 +1,460 @@
+/* ===== Whole window ===== */
+
+.root {
+    -fx-font-family: "Old Standard TT";
+    -fx-font-size: 18px;
+    -fx-background-color: #EDE4CB;
+    -fx-background-image: url("../images/textures/paper.png");
+    -fx-background-repeat: repeat;
+}
+
+.label {
+    -fx-text-fill: #1B1714;
+}
+
+
+/* ===== Text fields (light boxes with a black border) ===== */
+
+.text-field {
+    -fx-font-family: "Courier Prime";
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-text-fill: #1B1714;
+    -fx-pref-height: 44px;
+    -fx-padding: 0 12px 0 12px;
+    -fx-background-color: #FBF6E6;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 2px;
+}
+
+/* Red border when you click into a field */
+.text-field:focused {
+    -fx-border-color: #D2553F;
+}
+
+/* Check-up % and Tooth pain % */
+.percent-field {
+    -fx-font-size: 16px;
+    -fx-pref-width: 64px;
+    -fx-max-width: 64px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-alignment: center-right;
+}
+
+
+/* ===== Sidebar ===== */
+
+.side {
+    -fx-pref-width: 300px;
+    -fx-min-width: 300px;
+    -fx-padding: 24px 28px 32px 28px;
+    -fx-background-color: #1E1B18;
+    -fx-background-image: url("../images/textures/grain.png");
+    -fx-background-repeat: repeat;
+
+    /* Two thin light lines along the right edge */
+    -fx-border-color: transparent #F4ECDC transparent transparent,
+                      transparent #F4ECDC transparent transparent;
+    -fx-border-width: 0 1px 0 0, 0 1px 0 0;
+    -fx-border-insets: 0 4px 0 0, 0 8px 0 0;
+}
+
+.side .label {
+    -fx-text-fill: #F4ECDC;
+}
+
+/* "DENTAL CLINIC SIMULATOR" */
+.side-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* "Simulation time (min)" and the other labels above fields */
+.field-label {
+    -fx-font-size: 17px;
+    -fx-wrap-text: true;
+}
+
+/* The part with "REASON FOR VISIT": a thin line above it */
+.side-section {
+    -fx-border-color: #F4ECDC transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-border-insets: -11px 0 0 0;
+}
+
+/* "REASON FOR VISIT" */
+.section-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* The cleaning number, which is calculated, not typed */
+.percent-value {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-pref-width: 64px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-alignment: center-right;
+}
+
+
+/* ===== Start button ===== */
+
+.start-button {
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-pref-height: 52px;
+    -fx-text-fill: #1B1714;
+    -fx-cursor: hand;
+
+    /* light outside, thin dark line 4px in, light inside */
+    -fx-background-color: #F4ECDC, #1B1714, #F4ECDC;
+    -fx-background-insets: 0, 4px, 5px;
+    -fx-background-radius: 0;
+}
+
+.start-button:hover {
+    -fx-text-fill: #F4ECDC;
+    -fx-background-color: #B5442F, #1B1714, #B5442F;
+}
+
+/* While a field is wrong */
+.start-button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: #F4ECDC;
+    -fx-background-color: #4A433B;
+    -fx-background-insets: 0;
+}
+
+/* "RUNNING...": the Start button stays pressed in while the simulation runs.
+   Use it with styleClass="start-button, pressed" and disable="true". */
+.start-button.pressed,
+.start-button.pressed:hover,
+.start-button.pressed:disabled {
+    -fx-text-fill: #1B1714;
+    -fx-cursor: default;
+    /* sand outside, thin dark line 4px in, sand inside */
+    -fx-background-color: #DDD2BB, #1B1714, #DDD2BB;
+    -fx-background-insets: 0, 4px, 5px;
+    -fx-effect: innershadow(gaussian, rgba(20, 16, 12, 0.6), 7, 0, 0, 4);   /* shadow at the top edge: pushed in */
+    -fx-translate-y: 1px;
+}
+
+
+/* ===== Running sidebar ===== */
+
+/* "Simulation time ... 480 min": the name on the left, the value on the right */
+.info-row {
+    -fx-spacing: 12px;
+    -fx-alignment: center-left;
+}
+
+.info-value {
+    -fx-font-weight: bold;
+}
+
+/* Light outline buttons: Slow down, Speed up, Skip to the end */
+.sec-button {
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-text-fill: #F4ECDC;
+    -fx-pref-height: 48px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: #F4ECDC;
+    -fx-border-width: 2px;
+    -fx-border-radius: 0;
+}
+
+.sec-button:hover {
+    -fx-border-color: #D2553F;
+}
+
+
+/* ===== Running screen: header above the plan ===== */
+
+/* The top of the Running screen: clock and counts */
+.run-header {
+    -fx-padding: 20px 24px 12px 24px;
+    -fx-spacing: 4px;
+}
+
+/* The row with the day bar, right under the clock and counts */
+.run-day {
+    -fx-padding: 0 24px 0 24px;
+}
+
+/* --- Top line: clock on the left, counts on the right --- */
+
+.run-top {
+    -fx-spacing: 40px;
+    -fx-alignment: bottom-left;
+    -fx-fill-height: false;   /* don't stretch the parts to full height, so they all sit on the bottom line */
+}
+
+/* "12:40" */
+.clock {
+    -fx-font-weight: bold;
+    -fx-font-size: 60px;
+}
+
+/* "of 480 min" next to the clock */
+.clock-of {
+    -fx-font-size: 18px;
+    -fx-text-fill: #3A3129;
+}
+
+/* The three counts: "37 arrived", "5 in the clinic", "32 finished" */
+.counts {
+    -fx-spacing: 36px;
+    -fx-alignment: bottom-right;
+    -fx-fill-height: false;
+}
+
+.count {
+    -fx-spacing: 8px;
+    -fx-alignment: baseline-left;
+}
+
+.count-number {
+    -fx-font-weight: bold;
+    -fx-font-size: 30px;
+}
+
+.count-text {
+    -fx-text-fill: #3A3129;
+}
+
+/* --- The day bar under the clock: one ProgressBar (progress = time so far / simulation time) --- */
+
+/* A slim bar with a thin outline, like the "busy" bars in the rooms, so it doesn't pull the eye.
+   The outline is the bar's own background; its 1.5px padding moves the cream and the fill inside it. */
+.day-progress {
+    -fx-pref-height: 14px;
+    -fx-min-height: 14px;
+    -fx-padding: 1.5px;
+    -fx-background-color: #3A3129;   /* brown-grey, softer than black */
+    -fx-background-insets: 0;
+    -fx-background-radius: 7px;
+}
+
+/* Cream inside the outline: the time still to come */
+.day-progress > .track {
+    -fx-background-color: #FBF6E6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5.5px;
+}
+
+/* The time that has passed: sand, growing from the left */
+.day-progress > .bar {
+    -fx-background-color: #C9BB97;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5.5px 0 0 5.5px;
+    -fx-padding: 0;
+}
+
+
+/* ===== Main part of the screen ===== */
+
+.screen {
+    -fx-padding: 28px 0 20px 0;   /* no side padding, so the 964 px frame fits next to a scroll bar */
+    -fx-spacing: 10px;
+}
+
+.page-heading {
+    -fx-padding: 0 24px 0 24px;
+}
+
+/* "SET UP THE CLINIC" */
+.page-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 34px;
+}
+
+.page-text {
+    -fx-text-fill: #3A3129;
+}
+
+
+/* ===== Clinic plan ===== */
+
+/* Outer wall and corridor floor */
+.plan {
+    -fx-background-color: #E0D4B4;
+    -fx-background-image: null;   /* flat floor, no paper texture, so the door openings blend in */
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px;
+}
+
+/* Every room: light floor, space inside */
+.room {
+    -fx-background-color: #FBF6E6;
+    -fx-pref-height: 220px;
+    -fx-min-height: 220px;
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+}
+
+/* Inside a <Room>: the title and the slot under it */
+.room-body {
+    -fx-spacing: 20px;
+}
+
+/* The seat in the corner of a room while running: the patient being served sits here */
+.seat {
+    -fx-pref-width: 66px;
+    -fx-pref-height: 136px;
+    -fx-background-color: #EDE4CB;
+    -fx-background-image: url("../images/textures/stip_light.png");   /* light stipple, as in the design */
+    -fx-background-repeat: repeat;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 2px;
+    /* The outline as a shape instead of a radius: a radius rounds only the color,
+       a shape cuts the color, the dots and the border alike.
+       A 66 x 136 box with 24px round corners (it is stretched to the seat's size). */
+    -fx-shape: "M24,0 H42 A24,24 0 0 1 66,24 V112 A24,24 0 0 1 42,136 H24 A24,24 0 0 1 0,112 V24 A24,24 0 0 1 24,0 Z";
+}
+
+/* Top row: wall on the right and at the bottom */
+.room-top {
+    -fx-border-color: #1B1714;
+    -fx-border-width: 0 4px 4px 0;
+}
+
+/* The last room in the top row has no wall of its own on the right */
+.room-top-last {
+    -fx-border-width: 0 0 4px 0;
+}
+
+/* Reception: wall on the left and at the top, a bit less space under its title */
+.reception .room-body {
+    -fx-spacing: 14px;
+}
+
+.reception {
+    -fx-padding: 20px 24px 20px 24px;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px 0 0 4px;
+}
+
+.corridor {
+    -fx-padding: 16px 24px 16px 24px;
+    -fx-spacing: 8px;
+    -fx-min-height: 123px;
+}
+
+.entrance {
+    -fx-padding: 20px;
+    -fx-pref-height: 220px;
+    -fx-alignment: bottom-left;
+}
+
+.entrance-label,
+.part-title {
+    -fx-font-weight: bold;
+}
+
+/* "X-RAY ROOM", "DENTIST" ... */
+.room-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* "Mean" and "Variance" */
+.room-label {
+    -fx-font-size: 17px;
+    -fx-text-fill: #3A3129;
+}
+
+
+/* ===== Clinic plan while running ===== */
+
+/* A bit less padding, and the title and stats keep clear of the seat on the right (66 + 12) */
+.room.running {
+    -fx-padding: 18px 14px 18px 18px;
+}
+
+.running .room-body {
+    -fx-spacing: 12px;
+    -fx-padding: 0 78px 0 0;
+}
+
+/* Reception keeps its own padding; its seat is on the left (66 + 32) */
+.reception.running {
+    -fx-padding: 20px 24px 20px 24px;
+}
+
+.reception.running .room-body {
+    -fx-padding: 0 0 0 98px;
+}
+
+.reception .seat {
+    /* the same box with 8px corners */
+    -fx-shape: "M8,0 H58 A8,8 0 0 1 66,8 V128 A8,8 0 0 1 58,136 H8 A8,8 0 0 1 0,128 V8 A8,8 0 0 1 8,0 Z";
+}
+
+/* "40% busy" */
+.stat-busy {
+    -fx-font-weight: bold;
+}
+
+/* "12 served", "8 min average wait" */
+.stat {
+    -fx-font-size: 17px;
+    -fx-text-fill: #3A3129;
+    -fx-wrap-text: true; /* "21 min average wait" goes onto two lines next to the seat */
+}
+
+/* How busy the room is: a thin bar with a dark outline, filled with stippled sand */
+.busy-bar {
+    -fx-padding: 0;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 1.5px;
+}
+
+.busy-bar > .track {
+    -fx-background-color: #FBF6E6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 4px; /* 8px tall */
+}
+
+.busy-bar > .bar {
+    -fx-background-color: #C9BB97;
+    -fx-background-image: url("../images/textures/stip_dark.png");
+    -fx-background-repeat: repeat;
+    -fx-background-size: 104px 104px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 4px;
+}
+
+
+.door {
+    -fx-background-color: #E0D4B4;            /* corridor floor */
+}
+
+.door-bottom          { -fx-pref-width: 64px; -fx-pref-height: 4px; -fx-translate-y: 24px; }  /* padding 20 + wall 4 */
+.running .door-bottom { -fx-translate-y: 22px; }                                               /* padding 18 + wall 4 */
+.door-left            { -fx-pref-width: 4px; -fx-pref-height: 72px; -fx-translate-x: -28px;    /* padding 24 + wall 4 */
+                        visibility: hidden; }
+.reception .door-left   { visibility: visible; }
+.reception .door-bottom { visibility: hidden; }
+/* ===== Scrolling main part: no grey box around it ===== */
+
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}

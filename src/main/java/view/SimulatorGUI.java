@@ -1,43 +1,63 @@
 package view;
 
 import java.text.DecimalFormat;
-import controller.*;
+import java.util.List;
+
+import controller.Controller;
+import controller.IControllerVtoM;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
 import simu.framework.Trace;
 import simu.framework.Trace.Level;
-import javafx.scene.*;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.text.*;
+import simu.model.ServicePointType;
+import simu.model.VisitReason;
+import javafx.geometry.Rectangle2D;
 
-import java.text.DecimalFormat;
+import view.sidebar.SidebarStart;
+import view.sidebar.SidebarRunning;
+
+import view.clinic.ClinicPlanRunning;
+import view.clinic.ClinicPlanSetup;
+
+import view.screen.SetupScreen;
+import view.screen.SetupScreenRunning;
+
+import view.theme.Assets;
+
 
 public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	// Controller object (UI needs)
 	private IControllerVtoM controller;
 
-	// UI Components:
-	private TextField time;
-	private TextField delay;
-	private Label results;
-	private Label timeLabel;
-	private Label delayLabel;
-	private Label resultLabel;
-	
-	private Button startButton;
-	private Button slowButton;
-	private Button speedUpButton;
+	private SetupScreenRunning runningScreen; // implements IVisualisation
+	private SetupScreen startScreen;
 
-	private IVisualisation display;
+	// UI STart Components:
+		// Start Side Bar
+	private TextField startTime;
+	private TextField startDelay;
+	private TextField startArrivalInt;
+
+	private TextField checkUp;
+	private TextField toothPain;
+	private Label cleaning;
+	private Button startButton;
+
+	// UI Running Components:
+	
+
+	private Label results;
+	
 
 
 	@Override
@@ -48,6 +68,8 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	@Override
 	public void start(Stage primaryStage) {
+		Assets.loadFonts();
+		
 		// UI creation
 		try {
 			primaryStage.setOnCloseRequest(t -> {
@@ -57,65 +79,48 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 			primaryStage.setTitle("Simulator");
 
-			startButton = new Button();
-			startButton.setText("Start simulation");
+			// The whole Set up screen (sidebar + scrolling main part) comes from SetupScreenStart.fxml
+			startScreen = new SetupScreen();
+			runningScreen = new SetupScreenRunning();
+
+			// LEFT: the sidebar inside that screen
+			SidebarStart startSidebar = startScreen.getSidebar();
+			startTime = startSidebar.getSimuTime();
+			startDelay = startSidebar.getSimuDelay();
+			startArrivalInt = startSidebar.getSimuArrivalInt();
+			checkUp = startSidebar.getCheckUp();
+			toothPain = startSidebar.getToothPain();
+			cleaning = startSidebar.getCleaning();
+			startTime.textProperty().addListener((o, a, b) -> validate());
+			startDelay.textProperty().addListener((o, a, b) -> validate());
+			startArrivalInt.textProperty().addListener((o, a, b) -> validate());
+			checkUp.textProperty().addListener((o, a, b) -> {
+				validate();
+				updateCleaning();
+			});
+			toothPain.textProperty().addListener((o, a, b) -> {
+				validate();
+				updateCleaning();
+			});
+
+			startButton = startSidebar.getStartButton();
+
 			startButton.setOnAction(event -> {
-                controller.startSimulation();
-                startButton.setDisable(true);
-            });
+				validate();
+				if (startButton.isDisabled()) {
+					return;
+				}
+				controller.startSimulation();
+				primaryStage.getScene().setRoot(runningScreen);
+			});
 
-			slowButton = new Button();
-			slowButton.setText("Slow down");
-			slowButton.setOnAction(e -> controller.decreaseSpeed());
+			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+			double width  = Math.min(1284, bounds.getWidth());
+			double height = Math.min(900,  bounds.getHeight());
 
-			speedUpButton = new Button();
-			speedUpButton.setText("Speed up");
-			speedUpButton.setOnAction(e -> controller.increaseSpeed());
+			Scene scene = new Scene(startScreen, width, height);
 
-			timeLabel = new Label("Simulation time:");
-			timeLabel.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        time = new TextField("Give time");
-	        time.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        time.setPrefWidth(150);
-
-	        delayLabel = new Label("Delay:");
-			delayLabel.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        delay = new TextField("Give delay");
-	        delay.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        delay.setPrefWidth(150);
-	                	        
-	        resultLabel = new Label("Total time:");
-			resultLabel.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        results = new Label();
-	        results.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
-	        results.setPrefWidth(150);
-
-	        HBox hBox = new HBox();
-	        hBox.setPadding(new Insets(15, 12, 15, 12)); // margins up, right, bottom, left
-	        hBox.setSpacing(10);   // node distance 10 pixel
-	        
-	        GridPane grid = new GridPane();
-	        grid.setAlignment(Pos.CENTER);
-	        grid.setVgap(10);
-	        grid.setHgap(5);
-
-	        grid.add(timeLabel, 0, 0);   // column, row
-	        grid.add(time, 1, 0);
-	        grid.add(delayLabel, 0, 1);
-	        grid.add(delay, 1, 1);
-	        grid.add(resultLabel, 0, 2);
-	        grid.add(results, 1, 2);
-	        grid.add(startButton,0, 3);
-	        grid.add(speedUpButton, 0, 4);
-	        grid.add(slowButton, 1, 4);
-	        
-	        display = new Visualisation2(400,200);
-			//display = new Visualisation2(400,200);
-
-	        // Fill the box:
-	        hBox.getChildren().addAll(grid, (Canvas) display);
-	        
-	        Scene scene = new Scene(hBox);
+			
 	        primaryStage.setScene(scene);
 	        primaryStage.show();
 		} catch(Exception e) {
@@ -123,26 +128,86 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 		}
 	}
 
+	private void updateCleaning() {
+		try {
+			double rest = 100 - Double.parseDouble(checkUp.getText().trim())
+							- Double.parseDouble(toothPain.getText().trim());
+			cleaning.setText(rest >= 0 ? String.valueOf(Math.round(rest)) : "–");
+		} catch (NumberFormatException e) {
+			cleaning.setText("–");
+		}
+	}
 	/* UI interface methods (controller calls) */
 	@Override
 	public double getTime(){
-		return Double.parseDouble(time.getText());
+		return Double.parseDouble(startTime.getText());
 	}
 
 	@Override
 	public long getDelay(){
-		return Long.parseLong(delay.getText());
+		return Long.parseLong(startDelay.getText());
 	}
+
+	private void validate() {
+		try {
+			boolean ok = Double.parseDouble(startTime.getText().trim()) > 0
+					&& Long.parseLong(startDelay.getText().trim()) >= 0
+					&& Double.parseDouble(startArrivalInt.getText().trim()) > 0
+					&& Double.parseDouble(checkUp.getText().trim())
+					+ Double.parseDouble(toothPain.getText().trim()) <= 100;
+			startButton.setDisable(!ok);
+		} catch (NumberFormatException e) {
+			startButton.setDisable(true);
+    	}
+	}
+
+	public double getArrivalInterval() { return Double.parseDouble(startArrivalInt.getText().trim()); }
+
+	public double getCheckUpShare()    { return Double.parseDouble(checkUp.getText().trim()) / 100; }
+
+	public double getToothPainShare()  { return Double.parseDouble(toothPain.getText().trim()) / 100; }
+
+	public double getCleaningShare()  { return Double.parseDouble(cleaning.getText().trim()) / 100; }
+
 
 	@Override
 	public void setEndingTime(double time) {
-		 DecimalFormat formatter = new DecimalFormat("#0.00");
-		 this.results.setText(formatter.format(time));
+    	if (results != null) {
+        	results.setText(new DecimalFormat("#0.00").format(time));
+    	}
 	}
 
 	@Override
+	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+                       double busy, int served, double avgWait) {
+		ClinicPlanRunning plan = runningScreen.getPlan();
+		switch (room) {
+			case XRAY:
+				plan.showXray(busy, served, avgWait);
+				plan.showXraySeat(inService);
+				plan.showXrayQueue(waiting);
+				break;
+			case DENTIST:
+				plan.showDentist(busy, served, avgWait);
+				plan.showDentistSeat(inService);
+				plan.showDentistQueue(waiting);
+				break;
+			case HYGIENIST:
+				plan.showHygienist(busy, served, avgWait);
+				plan.showHygienistSeat(inService);
+				plan.showHygienistQueue(waiting);
+				break;
+			case RECEPTION:
+				plan.showReception(busy, served, avgWait);
+				plan.showReceptionSeat(inService);
+				plan.showReceptionQueue(waiting);
+				break;
+		}
+	}		
+
+	@Override
 	public IVisualisation getVisualisation() {
-		 return display;
+		 return runningScreen;
 	}
 
 	/* JavaFX-application (UI) start-up */
