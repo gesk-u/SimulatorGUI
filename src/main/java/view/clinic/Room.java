@@ -11,7 +11,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import view.sidebar.Sidebar;
+import view.theme.Assets;
 
 /**
  * One room of the clinic plan, as a template with two slots (layout in /fxml/Room.fxml).
@@ -45,7 +45,7 @@ public class Room extends StackPane {
     public String getTitle() { return name; }
     public void setTitle(String name) {
         this.name = name;
-        title.setText(Sidebar.spaced(name.toUpperCase()));
+        title.setText(Assets.spaced(name.toUpperCase()));
     }
 
     /** The slot under the title. */

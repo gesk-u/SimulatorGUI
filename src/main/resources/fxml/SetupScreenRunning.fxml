@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import view.clinic.ClinicPlanRunning?>
+<?import view.frame.IllustratedFrame?>
+<?import view.sidebar.SidebarRunning?>
+
+<!-- The Running screen.
+       left:   the sidebar, full height
+       center: top    - the clock and the counts,
+                        and under them the day bar (one ProgressBar that fills up as time passes)
+               middle - the clinic plan (scrolls)
+     fx:root means "the root is the Java object that loads this file". -->
+<fx:root  type="javafx.scene.layout.BorderPane"
+    stylesheets="@../css/clinic.css"
+    xmlns="http://javafx.com/javafx/27.0.1.1"
+    xmlns:fx="http://javafx.com/fxml/1">
+    <left>
+        <SidebarRunning fx:id="sidebar"/>
+    </left>
+   <center>
+      <VBox>
+        <!-- ===== Top of the center: clock and counts ===== -->
+        <HBox styleClass="run-header, run-top">
+            <HBox styleClass="count">
+                <Label fx:id="clock" styleClass="clock" text="0"/>
+                <Label fx:id="clockOf" styleClass="clock-of" text="of 480 min"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>   <!-- pushes the counts to the right -->
+            <HBox styleClass="counts">
+                <HBox styleClass="count"><Label fx:id="arrived"  styleClass="count-number" text="0"/><Label styleClass="count-text" text="arrived"/></HBox>
+                <HBox styleClass="count"><Label fx:id="inside"   styleClass="count-number" text="0"/><Label styleClass="count-text" text="in the clinic"/></HBox>
+                <HBox styleClass="count"><Label fx:id="finished" styleClass="count-number" text="0"/><Label styleClass="count-text" text="finished"/></HBox>
+            </HBox>
+        </HBox>
+
+        <!-- ===== Under it: the day bar; Java sets dayBar.setProgress(time / simulation time) ===== -->
+        <HBox styleClass="run-day">
+            <ProgressBar fx:id="dayBar" styleClass="day-progress" progress="0"
+                         maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- ===== Middle: the plan; it takes all the height left and scrolls ===== -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+            <VBox alignment="TOP_CENTER" styleClass="screen">
+                <IllustratedFrame fx:id="frame">
+                    <plan>
+                        <ClinicPlanRunning fx:id="plan" />
+                    </plan>
+                </IllustratedFrame>
+            </VBox>
+        </ScrollPane>
+      </VBox>
+   </center>
+</fx:root>

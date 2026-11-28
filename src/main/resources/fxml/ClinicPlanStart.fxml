@@ -38,11 +38,11 @@
         <HBox spacing="12">
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Mean" styleClass="room-label"/>
-                <TextField fx:id="xrayMean"/>
+                <TextField fx:id="xrayMean" text="8"/>
             </VBox>
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Variance" styleClass="room-label"/>
-                <TextField fx:id="xrayVariance"/>
+                <TextField fx:id="xrayVariance" text="4"/>
             </VBox>
         </HBox>
     </Room>
@@ -58,11 +58,11 @@
         <HBox spacing="12">
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Mean" styleClass="room-label"/>
-                <TextField fx:id="dentistMean"/>
+                <TextField fx:id="dentistMean" text="20"/>
             </VBox>
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Variance" styleClass="room-label"/>
-                <TextField fx:id="dentistVariance"/>
+                <TextField fx:id="dentistVariance" text="36"/>
             </VBox>
         </HBox>
     </Room>
@@ -78,11 +78,11 @@
         <HBox spacing="12">
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Mean" styleClass="room-label"/>
-                <TextField fx:id="hygienistMean"/>
+                <TextField fx:id="hygienistMean" text="25"/>
             </VBox>
             <VBox spacing="6" HBox.hgrow="ALWAYS">
                 <Label text="Variance" styleClass="room-label"/>
-                <TextField fx:id="hygienistVariance"/>
+                <TextField fx:id="hygienistVariance" text="25"/>
             </VBox>
         </HBox>
     </Room>
@@ -110,11 +110,11 @@
                 <HBox spacing="12">
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                         <Label text="Mean" styleClass="room-label"/>
-                        <TextField fx:id="checkInMean"/>
+                        <TextField fx:id="checkInMean" text="3"/>
                     </VBox>
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                         <Label text="Variance" styleClass="room-label"/>
-                        <TextField fx:id="checkInVariance"/>
+                        <TextField fx:id="checkInVariance" text="1"/>
                     </VBox>
                 </HBox>
             </VBox>
@@ -123,11 +123,11 @@
                 <HBox spacing="12">
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                         <Label text="Mean" styleClass="room-label"/>
-                        <TextField fx:id="paymentMean"/>
+                        <TextField fx:id="paymentMean" text="2"/>
                     </VBox>
                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                         <Label text="Variance" styleClass="room-label"/>
-                        <TextField fx:id="paymentVariance"/>
+                        <TextField fx:id="paymentVariance" text="0.5"/>
                     </VBox>
                 </HBox>
             </VBox>

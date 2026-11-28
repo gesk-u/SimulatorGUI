@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import view.clinic.Room?>
+
 
 <!-- The clinic plan while the simulation runs: every room shows how busy it is,
      how many patients it served and the average wait, and has a seat for the patient in service.
@@ -16,94 +20,111 @@
        row 2:  Entrance   | Reception (2 columns)
 
      The walls, floors, seats and bars come from clinic.css (.plan, .room, .running, .seat, .busy-bar ...). -->
-<fx:root type="javafx.scene.layout.GridPane" styleClass="plan"
-         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+<fx:root styleClass="plan" type="javafx.scene.layout.GridPane" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
 
     <!-- 3 equal columns -->
     <columnConstraints>
-        <ColumnConstraints percentWidth="33.333"/>
-        <ColumnConstraints percentWidth="33.333"/>
-        <ColumnConstraints percentWidth="33.333"/>
+        <ColumnConstraints percentWidth="33.333" />
+        <ColumnConstraints percentWidth="33.333" />
+        <ColumnConstraints percentWidth="33.333" />
     </columnConstraints>
 
     <!-- ===== Row 0: X-ray room ===== -->
-    <Room fx:id="xray" title="X-ray room" styleClass="room-top, running"
-          GridPane.columnIndex="0" GridPane.rowIndex="0">
+    <Room styleClass="room-top, running" title="X-ray room" GridPane.columnIndex="0" GridPane.rowIndex="0" fx:id="xray">
         <side>
-            <StackPane fx:id="xraySeat" styleClass="seat"/>
+            <StackPane styleClass="seat" fx:id="xraySeat" />
         </side>
         <VBox spacing="12">
             <VBox spacing="6">
-                <Label fx:id="xrayBusy" text="0% busy" styleClass="stat-busy"/>
-                <ProgressBar fx:id="xrayBar" progress="0" maxWidth="Infinity" styleClass="busy-bar"/>
+                <Label styleClass="stat-busy" text="0% busy" fx:id="xrayBusy" />
+                <ProgressBar maxWidth="Infinity" progress="0" styleClass="busy-bar" fx:id="xrayBar" />
             </VBox>
             <VBox>
-                <Label fx:id="xrayServed" text="0 served" styleClass="stat"/>
-                <Label fx:id="xrayAvgWait" text="0 min average wait" styleClass="stat"/>
+                <Label styleClass="stat" text="0 served" fx:id="xrayServed" />
+                <Label styleClass="stat" text="0 min average wait" fx:id="xrayAvgWait" />
             </VBox>
         </VBox>
     </Room>
 
     <!-- ===== Row 0: Dentist ===== -->
-    <Room fx:id="dentist" title="Dentist" styleClass="room-top, running"
-          GridPane.columnIndex="1" GridPane.rowIndex="0">
+    <Room fx:id="dentist" styleClass="room-top, running" title="Dentist" GridPane.columnIndex="1" GridPane.rowIndex="0">
         <side>
-            <StackPane fx:id="dentistSeat" styleClass="seat"/>
+            <StackPane fx:id="dentistSeat" styleClass="seat" />
         </side>
         <VBox spacing="12">
             <VBox spacing="6">
-                <Label fx:id="dentistBusy" text="0% busy" styleClass="stat-busy"/>
-                <ProgressBar fx:id="dentistBar" progress="0" maxWidth="Infinity" styleClass="busy-bar"/>
+                <Label fx:id="dentistBusy" styleClass="stat-busy" text="0% busy" />
+                <ProgressBar fx:id="dentistBar" maxWidth="Infinity" progress="0" styleClass="busy-bar" />
             </VBox>
             <VBox>
-                <Label fx:id="dentistServed" text="0 served" styleClass="stat"/>
-                <Label fx:id="dentistAvgWait" text="0 min average wait" styleClass="stat"/>
+                <Label fx:id="dentistServed" styleClass="stat" text="0 served" />
+                <Label fx:id="dentistAvgWait" styleClass="stat" text="0 min average wait" />
             </VBox>
         </VBox>
     </Room>
 
     <!-- ===== Row 0: Hygienist (the outer wall is on its right, so no wall of its own) ===== -->
-    <Room fx:id="hygienist" title="Hygienist" styleClass="room-top, room-top-last, running"
-          GridPane.columnIndex="2" GridPane.rowIndex="0">
+    <Room fx:id="hygienist" styleClass="room-top, room-top-last, running" title="Hygienist" GridPane.columnIndex="2" GridPane.rowIndex="0">
         <side>
-            <StackPane fx:id="hygienistSeat" styleClass="seat"/>
+            <StackPane fx:id="hygienistSeat" styleClass="seat" />
         </side>
         <VBox spacing="12">
             <VBox spacing="6">
-                <Label fx:id="hygienistBusy" text="0% busy" styleClass="stat-busy"/>
-                <ProgressBar fx:id="hygienistBar" progress="0" maxWidth="Infinity" styleClass="busy-bar"/>
+                <Label fx:id="hygienistBusy" styleClass="stat-busy" text="0% busy" />
+                <ProgressBar fx:id="hygienistBar" maxWidth="Infinity" progress="0" styleClass="busy-bar" />
             </VBox>
             <VBox>
-                <Label fx:id="hygienistServed" text="0 served" styleClass="stat"/>
-                <Label fx:id="hygienistAvgWait" text="0 min average wait" styleClass="stat"/>
+                <Label fx:id="hygienistServed" styleClass="stat" text="0 served" />
+                <Label fx:id="hygienistAvgWait" styleClass="stat" text="0 min average wait" />
             </VBox>
         </VBox>
     </Room>
 
     <!-- ===== Row 1: corridor, 3 columns wide (walking patients go here) ===== -->
-    <VBox fx:id="corridor" styleClass="corridor"
-          GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+    <VBox fx:id="corridor" styleClass="corridor" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="1">
+      <children>
+         <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+            <children>
+               <Label fx:id="xrayQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dentistQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" HBox.hgrow="ALWAYS" />
+               <Label fx:id="hygienistQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" HBox.hgrow="ALWAYS" />
+            </children>
+         </HBox>
+      </children></VBox>
 
     <!-- ===== Row 2: Entrance ===== -->
     <VBox styleClass="entrance" GridPane.columnIndex="0" GridPane.rowIndex="2">
-        <Label text="Entrance" styleClass="entrance-label"/>
+      <Label fx:id="receptionQueue" alignment="CENTER_RIGHT" contentDisplay="TOP" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="27.0" prefWidth="45.0" text="No one waiting" VBox.vgrow="ALWAYS">
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </Label>
+        <Label styleClass="entrance-label" text="Entrance" />
     </VBox>
 
     <!-- ===== Row 2: Reception, 2 columns wide; here the seat is on the left ===== -->
-    <Room fx:id="reception" title="Reception" styleClass="reception, running" sideAlignment="TOP_LEFT"
-          GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="2">
+    <Room fx:id="reception" sideAlignment="TOP_LEFT" styleClass="reception, running" title="Reception" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2">
         <side>
-            <StackPane fx:id="receptionSeat" styleClass="seat"/>
+            <StackPane fx:id="receptionSeat" styleClass="seat" />
         </side>
-        <VBox spacing="12" maxWidth="260">
+        <VBox maxWidth="260" spacing="12">
             <VBox spacing="6">
-                <Label fx:id="receptionBusy" text="0% busy" styleClass="stat-busy"/>
-                <ProgressBar fx:id="receptionBar" progress="0" maxWidth="Infinity" styleClass="busy-bar"/>
+                <Label fx:id="receptionBusy" styleClass="stat-busy" text="0% busy" />
+                <ProgressBar fx:id="receptionBar" maxWidth="Infinity" progress="0" styleClass="busy-bar" />
             </VBox>
             <VBox>
-                <Label fx:id="receptionServed" text="0 served" styleClass="stat"/>
-                <Label fx:id="receptionAvgWait" text="0 min average wait" styleClass="stat"/>
+                <Label fx:id="receptionServed" styleClass="stat" text="0 served" />
+                <Label fx:id="receptionAvgWait" styleClass="stat" text="0 min average wait" />
             </VBox>
         </VBox>
     </Room>
+   <rowConstraints>
+      <RowConstraints />
+      <RowConstraints />
+      <RowConstraints />
+   </rowConstraints>
 </fx:root>

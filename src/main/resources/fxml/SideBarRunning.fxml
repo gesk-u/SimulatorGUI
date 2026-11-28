@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import view.clinic.ToothIcon?>
+
+<!-- The sidebar while the simulation runs: the settings as text, and the speed buttons.
+     In each row the name has HBox.hgrow="ALWAYS", so it takes the free space and the value sits on the right.
+     The values ("480 min", "40%" ...) are set from Java through their fx:id. -->
+<fx:root type="javafx.scene.layout.VBox" styleClass="side" spacing="22" stylesheets="@../css/clinic.css"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <Label styleClass="side-title" maxWidth="Infinity"
+           text="D E N T A L   C L I N I C&#10;S I M U L A T O R"/>
+
+    <!-- the settings, read-only now -->
+    <VBox spacing="12">
+        <HBox styleClass="info-row">
+            <Label text="Simulation time" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="simuTime" styleClass="info-value" text="480 min"/>
+        </HBox>
+        <HBox styleClass="info-row">
+            <Label text="New patient every" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="arrivalInt" styleClass="info-value" text="15 min"/>
+        </HBox>
+    </VBox>
+
+    <!-- REASON FOR VISIT: tooth, name, share -->
+    <VBox spacing="12" styleClass="side-section">
+        <Label styleClass="section-title" text="R E A S O N   F O R   V I S I T"/>
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints/>
+                <ColumnConstraints hgrow="ALWAYS"/>   <!-- the names take the free space, so the values line up on the right -->
+                <ColumnConstraints/>
+            </columnConstraints>
+
+            <ToothIcon color="#FFFDF3" scale="0.78"  GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="Check-up"                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label fx:id="checkUp" styleClass="info-value" text="40%" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <ToothIcon color="#D9614C" scale="0.78"  GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label text="Tooth pain"                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label fx:id="toothPain" styleClass="info-value" text="25%" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <ToothIcon color="#9CC3CC" scale="0.78"  GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label text="Cleaning"                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label fx:id="cleaning" styleClass="info-value" text="35%" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <!-- empty space that pushes the speed controls to the bottom -->
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <VBox spacing="12">
+        <HBox styleClass="info-row">
+            <Label text="Delay between events" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="delay" styleClass="info-value" text="500 ms"/>
+        </HBox>
+
+        <!-- two buttons, each half the width -->
+        <HBox spacing="12">
+            <Button fx:id="slowButton" styleClass="sec-button" text="Slow down"
+                    maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="speedUpButton" styleClass="sec-button" text="Speed up"
+                    maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <Button fx:id="skipButton" styleClass="start-button, pressed" disable="true" maxWidth="Infinity"
+                text="S E E  T H E  R E S U L T S  "/>
+    </VBox>
+</fx:root>

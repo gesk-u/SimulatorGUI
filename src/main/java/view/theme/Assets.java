@@ -6,6 +6,12 @@ import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 
 public class Assets {
+
+    /** Puts a thin space between letters, because JavaFX CSS has no letter-spacing: "DENTIST" -> "D E N T I S T". */
+    public static String spaced(String text) {
+        return String.join(" ", text.split(""));
+    }
+
     public static Image image(String path) {
         InputStream stream = Assets.class.getResourceAsStream(path);
 

@@ -24,22 +24,42 @@ public class ToothIcon extends Group {
         22.6, 35.6, 18.8, 22.4, 25.8, 25.6, 26, 20.6, 24.3, 35
     };
 
-    public ToothIcon(String color, double scale) {
-        SVGPath roots = shape(ROOTS, "#FBF6E6", 1.5);
-        SVGPath crown = shape(CROWN, color, 1.7);
+    private final SVGPath crown = shape(CROWN, "#FFFDF3", 1.7);
+    private final Group drawing = new Group();
+    private String color = "#FFFDF3";
+    private double scale = 1;
 
-        Group drawing = new Group(roots); // roots first, so the crown is on top
+    public ToothIcon() {
+        drawing.getChildren().add(shape(ROOTS, "#FBF6E6", 1.5)); // roots first, so the crown is on top
         for (int i = 0; i < DOTS.length; i += 2) {
             drawing.getChildren().add(new Circle(DOTS[i], DOTS[i + 1], 0.55, Color.web("#1B1714")));
         }
         drawing.getChildren().add(crown);
-
-        drawing.setScaleX(scale);
-        drawing.setScaleY(scale);
         getChildren().add(drawing);
     }
 
-    private SVGPath shape(String content, String fill, double lineWidth) {
+    public ToothIcon(String color, double scale) {
+        this();
+        setColor(color);
+        setScale(scale);
+    }
+
+    /** The crown's colour, the colour of the visit reason. */
+    public String getColor() { return color; }
+    public void setColor(String color) {
+        this.color = color;
+        crown.setFill(Color.web(color));
+    }
+
+    public double getScale() { return scale; }
+    public void setScale(double scale) {
+        this.scale = scale;
+        drawing.setScaleX(scale);
+        drawing.setScaleY(scale);
+    }
+
+
+    private static SVGPath shape(String content, String fill, double lineWidth) {
         SVGPath path = new SVGPath();
         path.setContent(content);
         path.setFill(Color.web(fill));

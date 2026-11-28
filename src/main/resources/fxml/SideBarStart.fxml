@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import view.clinic.ToothIcon?>
+
+<fx:root type="javafx.scene.layout.VBox" styleClass="side" spacing="22" stylesheets="@../css/clinic.css"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label styleClass="side-title" maxWidth="Infinity"
+           text="D E N T A L   C L I N I C&#10;S I M U L A T O R"/>
+
+    <VBox spacing="10">
+         <VBox spacing="2">
+            <Label styleClass="field-label" text="Simulation time (min)"/>
+            <TextField fx:id="simuTime" text="480"/>
+         </VBox>
+         <VBox spacing="2">
+            <Label styleClass="field-label" text="Delay between events (ms)"/>
+            <TextField fx:id="simuDelay" text="500"/>
+         </VBox>
+         <VBox spacing="2">
+            <Label styleClass="field-label" text="New patient every (min, average)"/>
+            <TextField fx:id="simuArrivalInt" text="15"/>
+        </VBox>
+    </VBox>
+
+     <!-- REASON FOR VISIT: tooth, name, field, % in each row -->
+    <VBox spacing="10" styleClass="side-section">
+        <Label styleClass="section-title" text="R E A S O N   F O R   V I S I T"/>
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints/>
+                <ColumnConstraints hgrow="ALWAYS"/>   <!-- the names take the free space, so the boxes line up on the right -->
+            </columnConstraints>
+
+            <ToothIcon color="#FFFDF3" scale="0.78"  GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="Check-up"                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="checkUp" text="40" styleClass="percent-field" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="\%"                        GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <ToothIcon color="#D9614C" scale="0.78"  GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label text="Tooth pain"                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="toothPain" text="25" styleClass="percent-field" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Label text="\%"                        GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <ToothIcon color="#9CC3CC" scale="0.78"  GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label text="Cleaning&#10;(the rest)"     GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label fx:id="cleaning" text="35" styleClass="percent-value" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <Label text="\%"                        GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+        </GridPane>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+    <Button fx:id="startButton" styleClass="start-button" maxWidth="Infinity"
+            text="S T A R T   S I M U L A T I O N"/>
+
+</fx:root>

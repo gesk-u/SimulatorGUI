@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 
 <!-- The part every room shares, in every state: the floor, the title and two slots.
        body: the title, then whatever is written inside <Room> (fields, stats ...)
@@ -22,5 +23,11 @@
         <!-- -Infinity = "use the preferred size", so the corner does not stretch over the whole room -->
         <StackPane fx:id="side" StackPane.alignment="TOP_RIGHT"
                    maxWidth="-Infinity" maxHeight="-Infinity" pickOnBounds="false"/>
+        <Region styleClass="door, door-bottom" StackPane.alignment="BOTTOM_CENTER"
+            maxWidth="-Infinity" maxHeight="-Infinity"/>
+        <Region styleClass="door, door-left" StackPane.alignment="CENTER_LEFT"
+            maxWidth="-Infinity" maxHeight="-Infinity"/>
+
+
     </children>
 </fx:root>

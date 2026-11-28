@@ -1,8 +1,12 @@
 package controller;
 
+import java.util.List;
+
 import javafx.application.Platform;
 import simu.framework.IEngine;
 import simu.model.MyEngine;
+import simu.model.ServicePointType;
+import simu.model.VisitReason;
 import view.ISimulatorUI;
 
 public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
@@ -46,5 +50,11 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	@Override
 	public void visualiseCustomer() {
 		Platform.runLater(() -> ui.getVisualisation().newCustomer());
+	}
+
+	@Override
+	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+                       double busy, int served, double avgWait) {
+    	Platform.runLater(() -> ui.updateRoom(room, inService, waiting, busy, served, avgWait));
 	}
 }

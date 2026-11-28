@@ -30,6 +30,9 @@ public abstract class ClinicPlan extends GridPane {
         FXMLLoader loader = new FXMLLoader(ClinicPlan.class.getResource(path));
         loader.setRoot(this);       // <fx:root> becomes this GridPane
         loader.setController(this); // @FXML fields here and in the subclass get filled in
+        // find <Room> and our other classes where this class came from;
+        // needed in Scene Builder, which loads our classes from its library JAR
+        loader.setClassLoader(ClinicPlan.class.getClassLoader());
         try {
             loader.load();
         } catch (IOException e) {
