@@ -54,7 +54,6 @@ public class MyEngine extends Engine {
 		}
 	}
 
-	// TODO user can change
 	private long newSeed() {
 		return 1 + Integer.toUnsignedLong(random.nextInt());
 	}
