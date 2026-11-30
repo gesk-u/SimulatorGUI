@@ -8,20 +8,6 @@ import java.util.List;
 
 import simu.framework.*;
 
-/**
- * Service Point implements the functionalities, calculations and reporting.
- *
- * TODO: This must be modified to actual implementation. Things to be added:
- *     - functionalities of the service point
- *     - measurement variables added
- *     - getters to obtain measurement values
- *
- * Service point has a queue where customers are waiting to be serviced.
- * Service point simulated the servicing time using the given random number generator which
- * generated the given event (customer serviced) for that time.
- *
- * Service point collects measurement parameters.
- */
 public class ServicePoint {
 	private LinkedList<Customer> queue = new LinkedList<>(); // Data Structure used
 	private ContinuousGenerator generator;
@@ -36,13 +22,6 @@ public class ServicePoint {
 	private double totalBusyTime = 0;
 	private int maxQueueLength = 0;
 
-	/**
-	 * Create the service point with a waiting queue.
-	 *
-	 * @param generator Random number generator for service time simulation
-	 * @param eventList Simulator event list, needed for the insertion of service ready event
-	 * @param type Event type for the service end event
-	 */
 	public ServicePoint(String name, ContinuousGenerator generator, EventList eventList, EventType type){
 		this(name, generator, null, eventList, type);
 	}
@@ -56,34 +35,19 @@ public class ServicePoint {
 		this.eventTypeScheduled = type;
 	}
 
-	/**
-	 * Add a customer to the service point queue.
-	 *
-	 * @param a Customer to be queued
-	 */
 	public void addQueue(Customer a) {	// The first customer of the queue is always in service
 		a.setQueueStart(Clock.getInstance().getClock());
 		queue.add(a);
 		maxQueueLength = Math.max(maxQueueLength, queue.size() - 1);
 	}
 
-	/**
-	 * Remove customer from the waiting queue.
-	 * Here we calculate also the appropriate measurement values.
-	 *
-	 * @return Customer retrieved from the waiting queue
-	 */
 	public Customer removeQueue() {		// Remove serviced customer
 		reserved = false;
 		served++;
 		return queue.poll();
 	}
 
-	/**
-	 * Begins a new service, customer is on the queue during the service
-	 *
-	 * Inserts a new event to the event list when the service should be ready.
-	 */
+
 	public void beginService() {		// Begins a new service, customer is on the queue during the service
 		Customer c = queue.peek();
 		Trace.out(Trace.Level.INFO, "Starting a new service at " + name + " for the customer #" + c.getId());
@@ -118,20 +82,10 @@ public class ServicePoint {
 		}
 		return list;
 	}
-	/**
-	 * Check whether the service point is busy
-	 *
-	 * @return logical value indicating service state
-	 */
+
 	public boolean isReserved(){
 		return reserved;
 	}
-
-	/**
-	 * Check whether there is customers on the waiting queue
-	 *
-	 * @return logival value indicating queue status
-	 */
 	public boolean isOnQueue(){
 		return !queue.isEmpty();
 	}
