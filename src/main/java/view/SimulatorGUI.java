@@ -130,6 +130,9 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				controller.startSimulation();
 				primaryStage.getScene().setRoot(runningScreen);
 				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
+				runningSidebar.getSimuTime().setText(new DecimalFormat("#0.##").format(getTime()) + " min");
+				runningSidebar.getArrivalInt().setText(new DecimalFormat("#0.##").format(getArrivalInterval()) + " min");
+				runningSidebar.getDelay().setText(getDelay() + " ms");
 			});
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
