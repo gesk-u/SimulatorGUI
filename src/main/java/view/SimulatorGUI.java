@@ -23,10 +23,8 @@ import simu.model.VisitReason;
 import javafx.geometry.Rectangle2D;
 
 import view.sidebar.SidebarStart;
-import view.sidebar.SidebarRunning;
 
 import view.clinic.ClinicPlanRunning;
-import view.clinic.ClinicPlanSetup;
 
 import view.screen.SetupScreen;
 import view.screen.SetupScreenRunning;
@@ -53,8 +51,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private Label cleaning;
 	private Button startButton;
 
-	// UI Running Components:
-	
+	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
 
 	private Label results;
 	
@@ -112,6 +109,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				}
 				controller.startSimulation();
 				primaryStage.getScene().setRoot(runningScreen);
+				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
 			});
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
@@ -175,6 +173,15 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
     	if (results != null) {
         	results.setText(new DecimalFormat("#0.00").format(time));
     	}
+	}
+
+	@Override
+	public void updateRunningProgressSection(double time, int arrived, int inside, int finished) {
+		runningScreen.getClock().setText(new DecimalFormat("#0").format(time));
+		runningScreen.getArrived().setText(String.valueOf(arrived));
+		runningScreen.getInside().setText(String.valueOf(inside));
+		runningScreen.getFinished().setText(String.valueOf(finished));
+		runningScreen.showDayProgress(runningScreen.getDayBar(), time, getTime());
 	}
 
 	@Override

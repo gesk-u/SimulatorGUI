@@ -8,6 +8,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import simu.model.VisitReason;
+import view.theme.SmoothProgress;
 
 /**
  * The clinic plan while the simulation runs: how busy every room is, and a seat for the patient in service.
@@ -32,7 +33,7 @@ public class ClinicPlanRunning extends ClinicPlan {
     private static void show(Label busyLabel, ProgressBar bar, Label servedLabel, Label waitLabel,
                              double busy, int served, double avgWait) {
         busyLabel.setText(Math.round(busy * 100) + "% busy");
-        bar.setProgress(busy);
+        SmoothProgress.animateTo(bar, busy);
         servedLabel.setText(served + " served");
         waitLabel.setText(Math.round(avgWait) + " min average wait");
     }

@@ -17,6 +17,7 @@ import view.frame.IllustratedFrame;
 import view.sidebar.SidebarRunning;
 import javafx.scene.layout.StackPane;
 //import view.theme.Assets;
+import view.theme.SmoothProgress;
 
 /**
  * The whole Set up screen: the sidebar on the left, and on the right the heading,
@@ -34,7 +35,7 @@ public class SetupScreenRunning extends BorderPane implements IVisualisation {
         arrived.setText("0");
         inside.setText("0");
         finished.setText("0");
-        dayBar.setProgress(0);
+        SmoothProgress.set(dayBar, 0);   // new run: jump back to the start, no animation
         // the rooms: empty seats, "No one waiting", 0% busy
         plan.showXray(0, 0, 0);      plan.showXraySeat(null);      plan.showXrayQueue(List.of());
         plan.showDentist(0, 0, 0);   plan.showDentistSeat(null);   plan.showDentistQueue(List.of());
@@ -69,7 +70,7 @@ public class SetupScreenRunning extends BorderPane implements IVisualisation {
     }
 
     public void showDayProgress(ProgressBar dayBar, double time, double totalTime) {
-        dayBar.setProgress(totalTime > 0 ? Math.min(1.0, Math.max(0, time / totalTime)) : 0);
+        SmoothProgress.animateTo(dayBar, totalTime > 0 ? time / totalTime : 0);
     }
 
     public Label getClock() { return clock; }

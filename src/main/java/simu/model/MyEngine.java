@@ -132,6 +132,12 @@ public class MyEngine extends Engine {
 					p.getServed(),
 					p.getAverageWaitingTime());
 		}
+
+		// the top of the Running screen: clock, counts and day bar (once per event)
+		controller.updateRunningProgressSection(now,
+												arrivedCount,
+												arrivedCount - finishedCount,
+												finishedCount);
 	}
 
 	@Override
