@@ -70,7 +70,7 @@
             <Button fx:id="speedUpButton" styleClass="sec-button" text="Speed up"
                     maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
         </HBox>
-        <Button fx:id="skipButton" styleClass="start-button, pressed" disable="true" maxWidth="Infinity"
+        <Button fx:id="skipButton" styleClass="start-button" maxWidth="Infinity"
                 text="S E E  T H E  R E S U L T S  "/>
     </VBox>
 </fx:root>

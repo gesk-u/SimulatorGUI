@@ -80,6 +80,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			startScreen = new SetupScreen();
 			runningScreen = new SetupScreenRunning();
 
+			SidebarRunning runningSidebar = runningScreen.getSidebar();
+			runningSidebar.getSkipButton().setOnAction(e -> {
+				controller.skipToEnd();
+				runningSidebar.getDelay().setText("0");
+			});
+
 			// LEFT: the sidebar inside that screen
 			SidebarStart startSidebar = startScreen.getSidebar();
 			startTime = startSidebar.getSimuTime();
@@ -107,6 +113,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				if (startButton.isDisabled()) {
 					return;
 				}
+				runningSidebar.getSkipButton().setDisable(false);
 				controller.startSimulation();
 				primaryStage.getScene().setRoot(runningScreen);
 				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");

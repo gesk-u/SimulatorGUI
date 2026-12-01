@@ -37,7 +37,11 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	public void increaseSpeed() { // nopeutetaan moottorisäiettä
 		engine.setDelay((long)(engine.getDelay()*0.9));
 	}
-
+	@Override
+	public void skipToEnd() {
+		if (engine == null) return;
+		engine.setDelay(0);
+	}
 
 	/* Simulation results passing to the UI
 	 * Because FX-UI updates come from engine thread, they need to be directed to the JavaFX thread
