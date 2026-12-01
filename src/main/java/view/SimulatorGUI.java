@@ -28,6 +28,7 @@ import view.sidebar.SidebarRunning;
 import view.sidebar.SidebarStart;
 
 import view.clinic.ClinicPlanRunning;
+import view.clinic.Results;
 
 import view.screen.SetupScreen;
 import view.screen.SetupScreenRunning;
@@ -42,6 +43,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	private SetupScreenRunning runningScreen; // implements IVisualisation
 	private SetupScreen startScreen;
+	private Results ResultScreen;
 
 	// UI STart Components:
 		// Start Side Bar
@@ -52,7 +54,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private TextField checkUp;
 	private TextField toothPain;
 	private Label cleaning;
-	private Button startButton;
+	private Button startButton, skipButton;
 
 	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
 
@@ -82,6 +84,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			// The whole Set up screen (sidebar + scrolling main part) comes from SetupScreenStart.fxml
 			startScreen = new SetupScreen();
 			runningScreen = new SetupScreenRunning();
+			ResultScreen = new Results();
 
 			SidebarRunning runningSidebar = runningScreen.getSidebar();
 			runningSidebar.getSkipButton().setOnAction(e -> {
@@ -140,6 +143,13 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				runningSidebar.getCheckUp().setText(pct.format(check) + "%");
 				runningSidebar.getToothPain().setText(pct.format(pain) + "%");
 				runningSidebar.getCleaning().setText(pct.format(100 - check - pain) + "%");
+				
+				runningSidebar.getSkipButton().setOnAction(e -> {
+					controller.skipToEnd();
+					runningSidebar.getDelay().setText("0 ms");
+					primaryStage.getScene().setRoot(ResultScreen);
+				});
+
 			});
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
@@ -280,5 +290,10 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	/* JavaFX-application (UI) start-up */
 	public static void main(String[] args) {
 		launch(args);
+	}
+
+	@Override
+	public void showReasons(int checkUp, int cleaning, int pain) {
+    	ResultScreen.setReasonTable(checkUp, cleaning, pain);
 	}
 }

@@ -66,4 +66,9 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	public void updateRunningProgressSection(double time, int arrived, int inside, int finished) {
 		Platform.runLater(() -> ui.updateRunningProgressSection(time, arrived, inside, finished));
 	}
+
+	@Override
+	public void showReasons(int checkUp, int cleaning, int pain){
+		Platform.runLater(() -> ui.showReasons(checkUp, cleaning, pain));
+	}
 }

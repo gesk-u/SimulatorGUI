@@ -152,6 +152,10 @@ public class MyEngine extends Engine {
 	@Override
 	protected void results() {
 		controller.showEndTime(lastDepartureTime);
+		controller.showReasons(
+			finishedByReason.get(VisitReason.CHECKUP),
+			finishedByReason.get(VisitReason.CLEANING),
+			finishedByReason.get(VisitReason.TOOTH_PAIN));
 		double totalTime = Math.max(lastDepartureTime, getSimulationTime());
 
 		System.out.println("\n========== SIMULATION RESULTS ==========");

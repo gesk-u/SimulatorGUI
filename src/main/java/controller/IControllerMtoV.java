@@ -13,6 +13,9 @@ public interface IControllerMtoV {
 	void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
                 double busy, int served, double avgWait);
 	void updateRunningProgressSection(double time, int arrived, int inside, int finished);
+
+	void showReasons(int checkUp, int cleaning, int pain);
+
 }
 
 

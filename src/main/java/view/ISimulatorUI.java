@@ -17,6 +17,7 @@ public interface ISimulatorUI {
 	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
                        double busy, int served, double avgWait);
 	public void updateRunningProgressSection(double time, int arrived, int inside, int finished);
+	public void showReasons(int checkUp, int cleaning, int pain);
 	
 	
 	// Controller requires

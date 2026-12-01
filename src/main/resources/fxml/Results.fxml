@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- The Results screen (main part, next to SideBarResult):
+     headline, the two averages, the creature, patients by reason, and the service point table.
+     Every number is set from Java through its fx:id; the table rows are added from Java. -->
+<fx:root type="javafx.scene.layout.VBox" styleClass="results"
+    stylesheets="@../css/clinic.css"
+    xmlns="http://javafx.com/javafx/27.0.1.1"
+    xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- top: the text on the left, the creature on the right -->
+    <HBox styleClass="result-header">
+        <VBox styleClass="result-summary" HBox.hgrow="ALWAYS">
+
+            <VBox styleClass="result-heading">
+                <Label fx:id="headline" styleClass="result-title" text="0 ARRIVED, 0 FINISHED"/>
+                <Label fx:id="lastPatient" styleClass="result-text" wrapText="true"
+                       text="The last patient left at 0 min, 0 min after the clinic closed to new patients."/>
+            </VBox>
+
+            <!-- the two averages: a big number with a small "min" next to it, the name under it -->
+            <HBox styleClass="result-averages">
+                <VBox styleClass="result-average">
+                    <HBox styleClass="result-number-row">
+                        <Label fx:id="avgWait" styleClass="result-number" text="0.0"/>
+                        <Label styleClass="result-unit" text="min"/>
+                    </HBox>
+                    <Label text="average wait per patient"/>
+                </VBox>
+                <VBox styleClass="result-average">
+                    <HBox styleClass="result-number-row">
+                        <Label fx:id="avgTimeInClinic" styleClass="result-number" text="0.0"/>
+                        <Label styleClass="result-unit" text="min"/>
+                    </HBox>
+                    <Label text="average time in the clinic"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- the hovering creature goes here (built from images/creatures in Java) -->
+        <StackPane fx:id="creatureSlot" styleClass="result-creature"/>
+    </HBox>
+
+    <!-- PATIENTS BY REASON: one row per reason, added from Java.
+         Column 0: "11 check-up" (the number bold), column 1: a row of numbered teeth (ToothIcon) -->
+    <VBox styleClass="result-section">
+        <Label styleClass="section-title" text="PATIENTS BY REASON"/>
+        <GridPane fx:id="reasonTable" styleClass="reason-table" hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110" prefWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+        </GridPane>
+    </VBox>
+
+    <!-- SERVICE POINTS, BUSIEST FIRST: dark frame, sand header, one row per service point added from Java -->
+    <VBox styleClass="result-section">
+        <Label styleClass="section-title" text="SERVICE POINTS, BUSIEST FIRST"/>
+        <GridPane fx:id="servicePointTable" styleClass="sp-table">
+            <columnConstraints>
+                <ColumnConstraints/>                                       <!-- Service point -->
+                <ColumnConstraints percentWidth="38" hgrow="ALWAYS"/>      <!-- Utilization: bar + % -->
+                <ColumnConstraints halignment="RIGHT"/>                    <!-- Services -->
+                <ColumnConstraints halignment="RIGHT"/>                    <!-- Average wait -->
+                <ColumnConstraints halignment="RIGHT"/>                    <!-- Longest queue -->
+            </columnConstraints>
+
+            <!-- the sand background behind the whole header row -->
+            <Region styleClass="sp-head" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="5"/>
+
+            <Label styleClass="sp-head-cell" text="Service point" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label styleClass="sp-head-cell" text="Utilization"   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label styleClass="sp-head-cell" text="Services"      GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label styleClass="sp-head-cell" text="Average wait"  GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            <Label styleClass="sp-head-cell" text="Longest queue" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+
+            <!-- each row from Java, from row 1:
+                 a Region "sp-row-line" spanning 5 columns (the thin line above the row), then
+                 Label "sp-cell, sp-name" | HBox "sp-cell, sp-busy" with ProgressBar "busy-bar" + Label "sp-busy-value"
+                 | Label "sp-cell" x3 -->
+        </GridPane>
+    </VBox>
+
+</fx:root>
