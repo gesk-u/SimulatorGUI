@@ -4,6 +4,8 @@ import java.util.List;
 
 import simu.model.ServicePointType;
 import simu.model.VisitReason;
+import simu.model.SimulationParams;
+
 
 public interface ISimulatorUI {
 	// The Controller needs input which is passed to the Engine
@@ -19,4 +21,5 @@ public interface ISimulatorUI {
 	
 	// Controller requires
 	public IVisualisation getVisualisation();
+	public SimulationParams getParams();
 }
