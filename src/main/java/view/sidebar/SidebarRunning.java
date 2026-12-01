@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 public class SidebarRunning extends VBox{
     @FXML private Label simuTime, arrivalInt, delay;
     @FXML private Button slowButton, speedUpButton, skipButton;
+    @FXML private Label checkUp, toothPain, cleaning;
 
     public SidebarRunning() {
         FXMLLoader loader = new FXMLLoader(SidebarRunning.class.getResource("/fxml/SideBarRunning.fxml"));
@@ -35,6 +36,18 @@ public class SidebarRunning extends VBox{
 
     public Label getDelay(){
         return delay;
+    }
+
+    public Label getCheckUp(){
+        return checkUp;
+    }
+
+    public Label getToothPain(){
+        return toothPain;
+    }
+
+    public Label getCleaning(){
+        return cleaning;
     }
 
     public Button getSlowButton(){

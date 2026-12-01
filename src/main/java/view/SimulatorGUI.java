@@ -86,7 +86,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			SidebarRunning runningSidebar = runningScreen.getSidebar();
 			runningSidebar.getSkipButton().setOnAction(e -> {
 				controller.skipToEnd();
-				runningSidebar.getDelay().setText("0");
+				runningSidebar.getDelay().setText("0 ms");
 			});
 
 			// LEFT: the sidebar inside that screen
@@ -133,6 +133,13 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				runningSidebar.getSimuTime().setText(new DecimalFormat("#0.##").format(getTime()) + " min");
 				runningSidebar.getArrivalInt().setText(new DecimalFormat("#0.##").format(getArrivalInterval()) + " min");
 				runningSidebar.getDelay().setText(getDelay() + " ms");
+
+				double check = Double.parseDouble(checkUp.getText().trim());
+				double pain  = Double.parseDouble(toothPain.getText().trim());
+				DecimalFormat pct = new DecimalFormat("#0.##");
+				runningSidebar.getCheckUp().setText(pct.format(check) + "%");
+				runningSidebar.getToothPain().setText(pct.format(pain) + "%");
+				runningSidebar.getCleaning().setText(pct.format(100 - check - pain) + "%");
 			});
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
@@ -219,8 +226,6 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	public double getCheckUpShare()    { return Double.parseDouble(checkUp.getText().trim()) / 100; }
 
 	public double getToothPainShare()  { return Double.parseDouble(toothPain.getText().trim()) / 100; }
-
-	public double getCleaningShare()  { return Double.parseDouble(cleaning.getText().trim()) / 100; }
 
 
 	@Override
