@@ -20,7 +20,7 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	/* Engine control: */
 	@Override
 	public void startSimulation() {
-		engine = new MyEngine(this); // new Engine thread is created for every simulation
+		engine = new MyEngine(this,  ui.getParams()); // new Engine thread is created for every simulation
 		engine.setSimulationTime(ui.getTime());
 		engine.setDelay(ui.getDelay());
 		ui.getVisualisation().clearDisplay();

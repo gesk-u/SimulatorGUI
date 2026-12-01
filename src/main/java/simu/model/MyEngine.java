@@ -16,8 +16,8 @@ public class MyEngine extends Engine {
 	private final Map<ServicePointType, ServicePoint> servicePoints = new EnumMap<>(ServicePointType.class);
 	private final Random random = new Random();
 
-	private double probCheckup = 0.40;
-	private double probToothPain = 0.25;
+	private final double probCheckup;
+	private final double probToothPain;
 
 	private int arrivedCount = 0;
 	private int finishedCount = 0;
@@ -26,28 +26,31 @@ public class MyEngine extends Engine {
 	private double lastDepartureTime = 0;
 	private final Map<VisitReason, Integer> finishedByReason = new EnumMap<>(VisitReason.class);
 
-	
-	public MyEngine(IControllerMtoV controller){ // NEW
-		
-		super(controller); // NEW
+
+	public MyEngine(IControllerMtoV controller, SimulationParams p) {
+		super(controller);
+		this.probCheckup = p.probCheckup();
+		this.probToothPain = p.probToothPain();
 
 		servicePoints.put(ServicePointType.RECEPTION, new ServicePoint("Reception",
-			// we have to dices for payment and registration on one service point
-			new Normal(3, 1, newSeed()),
-			new Normal(2, 0.5, newSeed()),
-			eventList, EventType.DEP_RECEPTION));
-		
+				new Normal(p.checkIn().mean(), p.checkIn().variance(), newSeed()),
+				new Normal(p.payment().mean(), p.payment().variance(), newSeed()),
+				eventList, EventType.DEP_RECEPTION));
+
 		servicePoints.put(ServicePointType.XRAY, new ServicePoint("X-ray room",
-			new Normal(8, 4, newSeed()), eventList, EventType.DEP_XRAY));
-		
+				new Normal(p.xray().mean(), p.xray().variance(), newSeed()),
+				eventList, EventType.DEP_XRAY));
+
 		servicePoints.put(ServicePointType.HYGIENIST, new ServicePoint("Hygienist",
-			new Normal(25, 25, newSeed()), eventList, EventType.DEP_HYGIENIST));
-		
+				new Normal(p.hygienist().mean(), p.hygienist().variance(), newSeed()),
+				eventList, EventType.DEP_HYGIENIST));
+
 		servicePoints.put(ServicePointType.DENTIST, new ServicePoint("Dentist",
-				new Normal(20, 36, newSeed()), eventList, EventType.DEP_DENTIST));
-																	   
-		
-		arrivalProcess = new ArrivalProcess(new Negexp(15, newSeed()), eventList, EventType.ARRIVAL);
+				new Normal(p.dentist().mean(), p.dentist().variance(), newSeed()),
+				eventList, EventType.DEP_DENTIST));
+
+		arrivalProcess = new ArrivalProcess(
+				new Negexp(p.arrivalMean(), newSeed()), eventList, EventType.ARRIVAL);
 
 		for (VisitReason reason : VisitReason.values()) {
 			finishedByReason.put(reason, 0);

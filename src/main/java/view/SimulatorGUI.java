@@ -19,9 +19,11 @@ import javafx.stage.Stage;
 import simu.framework.Trace;
 import simu.framework.Trace.Level;
 import simu.model.ServicePointType;
+import simu.model.SimulationParams;
 import simu.model.VisitReason;
 import javafx.geometry.Rectangle2D;
 
+import view.clinic.ClinicPlanSetup;
 import view.sidebar.SidebarRunning;
 import view.sidebar.SidebarStart;
 
@@ -109,6 +111,16 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 			startButton = startSidebar.getStartButton();
 
+			ClinicPlanSetup plan = startScreen.getPlan();
+			for (TextField f : List.of(
+					plan.getCheckInMean(), plan.getCheckInVariance(),
+					plan.getPaymentMean(), plan.getPaymentVariance(),
+					plan.getXrayMean(), plan.getXrayVariance(),
+					plan.getHygienistMean(), plan.getHygienistVariance(),
+					plan.getDentistMean(), plan.getDentistVariance())) {
+				f.textProperty().addListener((o, a, b) -> validate());
+			}
+
 			startButton.setOnAction(event -> {
 				validate();
 				if (startButton.isDisabled()) {
@@ -154,17 +166,49 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 		return Long.parseLong(startDelay.getText());
 	}
 
+	@Override
+	public SimulationParams getParams() {
+		ClinicPlanSetup plan = startScreen.getPlan();
+		return new SimulationParams(
+				getArrivalInterval(),
+				getCheckUpShare(),
+				getToothPainShare(),
+				dist(plan.getCheckInMean(), plan.getCheckInVariance()),
+				dist(plan.getPaymentMean(), plan.getPaymentVariance()),
+				dist(plan.getXrayMean(), plan.getXrayVariance()),
+				dist(plan.getHygienistMean(), plan.getHygienistVariance()),
+				dist(plan.getDentistMean(), plan.getDentistVariance()));
+	}
+
+	private static SimulationParams.Dist dist(TextField mean, TextField variance) {
+		return new SimulationParams.Dist(
+				Double.parseDouble(mean.getText().trim()),
+				Double.parseDouble(variance.getText().trim()));
+	}
+
 	private void validate() {
 		try {
+			ClinicPlanSetup plan = startScreen.getPlan();
+			double check = Double.parseDouble(checkUp.getText().trim());
+			double pain = Double.parseDouble(toothPain.getText().trim());
 			boolean ok = Double.parseDouble(startTime.getText().trim()) > 0
 					&& Long.parseLong(startDelay.getText().trim()) >= 0
 					&& Double.parseDouble(startArrivalInt.getText().trim()) > 0
-					&& Double.parseDouble(checkUp.getText().trim())
-					+ Double.parseDouble(toothPain.getText().trim()) <= 100;
+					&& check >= 0 && pain >= 0 && check + pain <= 100
+					&& validDist(plan.getCheckInMean(), plan.getCheckInVariance())
+					&& validDist(plan.getPaymentMean(), plan.getPaymentVariance())
+					&& validDist(plan.getXrayMean(), plan.getXrayVariance())
+					&& validDist(plan.getHygienistMean(), plan.getHygienistVariance())
+					&& validDist(plan.getDentistMean(), plan.getDentistVariance());
 			startButton.setDisable(!ok);
 		} catch (NumberFormatException e) {
 			startButton.setDisable(true);
-    	}
+		}
+	}
+
+	private static boolean validDist(TextField mean, TextField variance) {
+		return Double.parseDouble(mean.getText().trim()) > 0
+				&& Double.parseDouble(variance.getText().trim()) >= 0;
 	}
 
 	public double getArrivalInterval() { return Double.parseDouble(startArrivalInt.getText().trim()); }
