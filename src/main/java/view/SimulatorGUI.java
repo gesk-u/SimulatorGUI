@@ -22,6 +22,7 @@ import simu.model.ServicePointType;
 import simu.model.VisitReason;
 import javafx.geometry.Rectangle2D;
 
+import view.sidebar.SidebarRunning;
 import view.sidebar.SidebarStart;
 
 import view.clinic.ClinicPlanRunning;
