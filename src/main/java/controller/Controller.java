@@ -57,4 +57,9 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
                        double busy, int served, double avgWait) {
     	Platform.runLater(() -> ui.updateRoom(room, inService, waiting, busy, served, avgWait));
 	}
+
+	@Override
+	public void updateRunningProgressSection(double time, int arrived, int inside, int finished) {
+		Platform.runLater(() -> ui.updateRunningProgressSection(time, arrived, inside, finished));
+	}
 }
