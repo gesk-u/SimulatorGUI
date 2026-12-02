@@ -67,7 +67,7 @@
         <GridPane fx:id="servicePointTable" styleClass="sp-table">
             <columnConstraints>
                 <ColumnConstraints/>                                       <!-- Service point -->
-                <ColumnConstraints percentWidth="38" hgrow="ALWAYS"/>      <!-- Utilization: bar + % -->
+                <ColumnConstraints hgrow="ALWAYS"/>                        <!-- Utilization: bar + %, takes all the leftover width -->
                 <ColumnConstraints halignment="RIGHT"/>                    <!-- Services -->
                 <ColumnConstraints halignment="RIGHT"/>                    <!-- Average wait -->
                 <ColumnConstraints halignment="RIGHT"/>                    <!-- Longest queue -->

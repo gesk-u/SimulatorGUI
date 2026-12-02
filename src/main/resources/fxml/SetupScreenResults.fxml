@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import view.clinic.Results?>
+<?import view.sidebar.SidebarResult?>
+
+<!-- The Results screen.
+       left:   the sidebar: the settings of the run, "Change the settings" and "Run again"
+       center: the results (Results.fxml), scrolls when the window is too small
+     fx:root means "the root is the Java object that loads this file" (SetupScreenResults). -->
+<fx:root type="javafx.scene.layout.BorderPane"
+    stylesheets="@../css/clinic.css"
+    xmlns="http://javafx.com/javafx/27.0.1.1"
+    xmlns:fx="http://javafx.com/fxml/1">
+
+    <left>
+        <SidebarResult fx:id="sidebar"/>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <Results fx:id="results"/>
+        </ScrollPane>
+    </center>
+
+</fx:root>

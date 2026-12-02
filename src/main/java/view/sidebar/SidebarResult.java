@@ -10,7 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 public class SidebarResult extends VBox{
-    @FXML private Label simuTime, arrivalInt;
+    @FXML private Label simuTime, arrivalInt, checkUp, toothPain, cleaning;
     @FXML private Button settingsButton, runButton;
 
     public SidebarResult() {
@@ -33,6 +33,10 @@ public class SidebarResult extends VBox{
         return arrivalInt;
     }
 
+
+    public Label getCheckUp() { return checkUp; }
+    public Label getToothPain() { return toothPain; }
+    public Label getCleaning() { return cleaning; }
 
     public Button getSettingsButton(){
         return settingsButton;

@@ -8,7 +8,7 @@ import simu.framework.*;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Random;
-
+import java.util.ArrayList;
 
 
 public class MyEngine extends Engine {
@@ -151,18 +151,26 @@ public class MyEngine extends Engine {
 	
 	@Override
 	protected void results() {
-		controller.showEndTime(lastDepartureTime);
 		controller.showReasons(
 			finishedByReason.get(VisitReason.CHECKUP),
 			finishedByReason.get(VisitReason.CLEANING),
 			finishedByReason.get(VisitReason.TOOTH_PAIN));
+
+		// how long the clinic was open: until closing, or until the last patient left
 		double totalTime = Math.max(lastDepartureTime, getSimulationTime());
+
+		controller.showServicePointsTable(new ArrayList<>(servicePoints.values()), totalTime);
+
+		controller.showTimeStats(arrivedCount, finishedCount, totalWaitingTime, totalTimeInClinic, lastDepartureTime, getSimulationTime());
+
+		controller.simulationEnded();
 
 		System.out.println("\n========== SIMULATION RESULTS ==========");
 		System.out.printf("Clinic closed to new patients at: %.1f min%n", getSimulationTime());
 		System.out.printf("Last patient left at:             %.1f min%n", lastDepartureTime);
 		System.out.println("Patients arrived:                 " + arrivedCount);
 		System.out.println("Throughput (patients finished):   " + finishedCount);
+
 		for (VisitReason reason : VisitReason.values()) {
 			System.out.printf("   %-18s %d%n", reason, finishedByReason.get(reason));
 		}

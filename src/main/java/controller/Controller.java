@@ -1,13 +1,18 @@
 package controller;
 
 import java.util.List;
+import java.util.Map;
 
 import javafx.application.Platform;
 import simu.framework.IEngine;
 import simu.model.MyEngine;
+import simu.model.ServicePoint;
 import simu.model.ServicePointType;
 import simu.model.VisitReason;
 import view.ISimulatorUI;
+import simu.model.ServicePoint;
+import simu.model.ServicePointType;
+import java.util.Map;
 
 public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	private IEngine engine;
@@ -27,15 +32,23 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 		((Thread) engine).start();
 		//((Thread)engine).run(); // Never like this, why?
 	}
-	
+
 	@Override
-	public void decreaseSpeed() { // hidastetaan moottorisäiettä
-		engine.setDelay((long)(engine.getDelay()*1.10));
+	public void decreaseSpeed() {
+		if (engine == null) return;
+		long d = engine.getDelay();
+		engine.setDelay(Math.max(d + 1, (long)(d * 1.10)));
 	}
 
 	@Override
-	public void increaseSpeed() { // nopeutetaan moottorisäiettä
-		engine.setDelay((long)(engine.getDelay()*0.9));
+	public void increaseSpeed() {
+		if (engine == null) return;
+		engine.setDelay((long)(engine.getDelay() * 0.9));
+	}
+
+	@Override
+	public long getCurrentDelay() {
+		return engine == null ? 0 : engine.getDelay();
 	}
 	@Override
 	public void skipToEnd() {
@@ -46,10 +59,6 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	/* Simulation results passing to the UI
 	 * Because FX-UI updates come from engine thread, they need to be directed to the JavaFX thread
 	 */
-	@Override
-	public void showEndTime(double time) {
-		Platform.runLater(()->ui.setEndingTime(time));
-	}
 
 	@Override
 	public void visualiseCustomer() {
@@ -70,5 +79,21 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	@Override
 	public void showReasons(int checkUp, int cleaning, int pain){
 		Platform.runLater(() -> ui.showReasons(checkUp, cleaning, pain));
+	}
+
+	@Override
+	public void showServicePointsTable(List<ServicePoint> servicePointsValues,  double totalTime) {
+		Platform.runLater(() -> ui.showServicePointsTable(servicePointsValues, totalTime));
+	}
+
+	@Override
+	public void showTimeStats(int arrivedCount, int finishedCount, double totalWaitingTime, double totalTimeInClinic, double lastDepartureTime, double closingTime) {
+		Platform.runLater(() -> ui.showTimeStats(arrivedCount, finishedCount, totalWaitingTime, totalTimeInClinic, lastDepartureTime, closingTime));
+	}
+
+	@Override
+	public void simulationEnded() {
+		// runLater keeps the order: the results above are filled in before the screen changes
+		Platform.runLater(() -> ui.showResultsScreen());
 	}
 }

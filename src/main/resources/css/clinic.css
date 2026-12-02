@@ -79,6 +79,14 @@
     -fx-font-size: 17px;
     -fx-wrap-text: true;
 }
+.error-text {
+    -fx-font-size: 15px;
+    -fx-wrap-text: true;
+}
+
+.side .error-text {
+    -fx-text-fill: #E8806C;
+}
 
 /* The part with "REASON FOR VISIT": a thin line above it */
 .side-section {

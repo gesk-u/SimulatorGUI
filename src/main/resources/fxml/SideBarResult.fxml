@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import view.clinic.ToothIcon?>
 
-<!-- The sidebar while the simulation runs: the settings as text, and the speed buttons.
+<!-- The sidebar of the Results screen: the settings of the run as text, "Change the settings" and "Run again".
      In each row the name has HBox.hgrow="ALWAYS", so it takes the free space and the value sits on the right.
      The values ("480 min", "40%" ...) are set from Java through their fx:id. -->
 <fx:root type="javafx.scene.layout.VBox" styleClass="side" spacing="22" stylesheets="@../css/clinic.css"
@@ -61,8 +61,8 @@
         
         <Button fx:id="settingsButton" styleClass="sec-button" text="Change the settings" maxWidth="Infinity"/>
 
-        <!-- the Start button, pressed in and switched off while running -->
-        <Button fx:id="runButton" styleClass="start-button, pressed" disable="true" maxWidth="Infinity"
-                text="R U N  A G A I N"/>
+        <!-- starts a new run with the same settings -->
+        <Button fx:id="runButton" styleClass="start-button" maxWidth="Infinity"
+                text="R U N   A G A I N"/>
     </VBox>
 </fx:root>

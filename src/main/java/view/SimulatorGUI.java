@@ -18,6 +18,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import simu.framework.Trace;
 import simu.framework.Trace.Level;
+import simu.model.ServicePoint;
 import simu.model.ServicePointType;
 import simu.model.SimulationParams;
 import simu.model.VisitReason;
@@ -28,9 +29,10 @@ import view.sidebar.SidebarRunning;
 import view.sidebar.SidebarStart;
 
 import view.clinic.ClinicPlanRunning;
-import view.clinic.Results;
+import view.sidebar.SidebarResult;
 
 import view.screen.SetupScreen;
+import view.screen.SetupScreenResults;
 import view.screen.SetupScreenRunning;
 
 import view.theme.Assets;
@@ -43,7 +45,8 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	private SetupScreenRunning runningScreen; // implements IVisualisation
 	private SetupScreen startScreen;
-	private Results ResultScreen;
+	private SetupScreenResults resultScreen;
+	private Stage stage;
 
 	// UI STart Components:
 		// Start Side Bar
@@ -54,12 +57,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private TextField checkUp;
 	private TextField toothPain;
 	private Label cleaning;
-	private Button startButton, skipButton;
+
+	private Button startButton;
+	private Label errorLabel;
+
 
 	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
-
-	private Label results;
-	
 
 
 	@Override
@@ -80,16 +83,31 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
             });
 
 			primaryStage.setTitle("Simulator");
+			stage = primaryStage;
 
 			// The whole Set up screen (sidebar + scrolling main part) comes from SetupScreenStart.fxml
 			startScreen = new SetupScreen();
 			runningScreen = new SetupScreenRunning();
-			ResultScreen = new Results();
+			resultScreen = new SetupScreenResults();
 
 			SidebarRunning runningSidebar = runningScreen.getSidebar();
+
+			runningSidebar.getSlowButton().setOnAction(e -> {
+				controller.decreaseSpeed();
+				runningSidebar.getDelay().setText(controller.getCurrentDelay() + " ms");
+			});
+
+			runningSidebar.getSpeedUpButton().setOnAction(e -> {
+				controller.increaseSpeed();
+				runningSidebar.getDelay().setText(controller.getCurrentDelay() + " ms");
+			});
+
 			runningSidebar.getSkipButton().setOnAction(e -> {
 				controller.skipToEnd();
 				runningSidebar.getDelay().setText("0 ms");
+				runningSidebar.getSlowButton().setDisable(true);
+				runningSidebar.getSpeedUpButton().setDisable(true);
+				runningSidebar.getSkipButton().setDisable(true);
 			});
 
 			// LEFT: the sidebar inside that screen
@@ -113,6 +131,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			});
 
 			startButton = startSidebar.getStartButton();
+			errorLabel = startSidebar.getErrorLabel();
 
 			ClinicPlanSetup plan = startScreen.getPlan();
 			for (TextField f : List.of(
@@ -124,33 +143,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				f.textProperty().addListener((o, a, b) -> validate());
 			}
 
-			startButton.setOnAction(event -> {
-				validate();
-				if (startButton.isDisabled()) {
-					return;
-				}
-				runningSidebar.getSkipButton().setDisable(false);
-				controller.startSimulation();
-				primaryStage.getScene().setRoot(runningScreen);
-				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
-				runningSidebar.getSimuTime().setText(new DecimalFormat("#0.##").format(getTime()) + " min");
-				runningSidebar.getArrivalInt().setText(new DecimalFormat("#0.##").format(getArrivalInterval()) + " min");
-				runningSidebar.getDelay().setText(getDelay() + " ms");
+			startButton.setOnAction(event -> runSimulation());
 
-				double check = Double.parseDouble(checkUp.getText().trim());
-				double pain  = Double.parseDouble(toothPain.getText().trim());
-				DecimalFormat pct = new DecimalFormat("#0.##");
-				runningSidebar.getCheckUp().setText(pct.format(check) + "%");
-				runningSidebar.getToothPain().setText(pct.format(pain) + "%");
-				runningSidebar.getCleaning().setText(pct.format(100 - check - pain) + "%");
-				
-				runningSidebar.getSkipButton().setOnAction(e -> {
-					controller.skipToEnd();
-					runningSidebar.getDelay().setText("0 ms");
-					primaryStage.getScene().setRoot(ResultScreen);
-				});
-
-			});
+			// Results screen: back to the settings, or the same settings once more
+			SidebarResult resultSidebar = resultScreen.getSidebar();
+			resultSidebar.getSettingsButton().setOnAction(e -> stage.getScene().setRoot(startScreen));
+			resultSidebar.getRunButton().setOnAction(e -> runSimulation());
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
 			double width  = Math.min(1284, bounds.getWidth());
@@ -160,10 +158,51 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 			
 	        primaryStage.setScene(scene);
+			validate();
 	        primaryStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+	}
+
+	/** Starts a run with the settings on the Set up screen (Start and Run again). */
+	private void runSimulation() {
+		validate();
+		if (startButton.isDisabled()) {
+			return;
+		}
+		SidebarRunning runningSidebar = runningScreen.getSidebar();
+		runningSidebar.getSlowButton().setDisable(false);
+		runningSidebar.getSpeedUpButton().setDisable(false);
+		runningSidebar.getSkipButton().setDisable(false);
+
+		controller.startSimulation();
+		stage.getScene().setRoot(runningScreen);
+
+		DecimalFormat num = new DecimalFormat("#0.##");
+		String time = num.format(getTime()) + " min";
+		String interval = num.format(getArrivalInterval()) + " min";
+		double check = Double.parseDouble(checkUp.getText().trim());
+		double pain  = Double.parseDouble(toothPain.getText().trim());
+		String checkText = num.format(check) + "%";
+		String painText = num.format(pain) + "%";
+		String cleaningText = num.format(100 - check - pain) + "%";
+
+		runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
+		runningSidebar.getSimuTime().setText(time);
+		runningSidebar.getArrivalInt().setText(interval);
+		runningSidebar.getDelay().setText(getDelay() + " ms");
+		runningSidebar.getCheckUp().setText(checkText);
+		runningSidebar.getToothPain().setText(painText);
+		runningSidebar.getCleaning().setText(cleaningText);
+
+		// the Results sidebar shows the same settings
+		SidebarResult resultSidebar = resultScreen.getSidebar();
+		resultSidebar.getSimuTime().setText(time);
+		resultSidebar.getArrivalInt().setText(interval);
+		resultSidebar.getCheckUp().setText(checkText);
+		resultSidebar.getToothPain().setText(painText);
+		resultSidebar.getCleaning().setText(cleaningText);
 	}
 
 	private void updateCleaning() {
@@ -207,28 +246,54 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	}
 
 	private void validate() {
+		if (startButton == null || startScreen == null || errorLabel == null) return;
+		String error = findError();
+		startButton.setDisable(error != null);
+		errorLabel.setText(error == null ? "" : error);
+		errorLabel.setVisible(error != null);
+		errorLabel.setManaged(error != null);
+	}
+	private String findError() {
 		try {
+			if (read(startTime) <= 0)
+				return "Simulation time must be greater than 0.";
+			if (Long.parseLong(startDelay.getText().trim()) < 0)
+				return "Delay must be 0 or more.";
+			if (read(startArrivalInt) <= 0)
+				return "New patient interval must be greater than 0.";
+
+			double check = read(checkUp);
+			double pain = read(toothPain);
+			if (check < 0 || pain < 0 || check + pain > 100)
+				return "Check-up and tooth pain must be 0 or more, and 100% or less together.";
+
 			ClinicPlanSetup plan = startScreen.getPlan();
-			double check = Double.parseDouble(checkUp.getText().trim());
-			double pain = Double.parseDouble(toothPain.getText().trim());
-			boolean ok = Double.parseDouble(startTime.getText().trim()) > 0
-					&& Long.parseLong(startDelay.getText().trim()) >= 0
-					&& Double.parseDouble(startArrivalInt.getText().trim()) > 0
-					&& check >= 0 && pain >= 0 && check + pain <= 100
-					&& validDist(plan.getCheckInMean(), plan.getCheckInVariance())
-					&& validDist(plan.getPaymentMean(), plan.getPaymentVariance())
-					&& validDist(plan.getXrayMean(), plan.getXrayVariance())
-					&& validDist(plan.getHygienistMean(), plan.getHygienistVariance())
-					&& validDist(plan.getDentistMean(), plan.getDentistVariance());
-			startButton.setDisable(!ok);
+			String error = roomError("Reception check-in", plan.getCheckInMean(), plan.getCheckInVariance());
+			if (error == null) error = roomError("Reception payment", plan.getPaymentMean(), plan.getPaymentVariance());
+			if (error == null) error = roomError("X-ray", plan.getXrayMean(), plan.getXrayVariance());
+			if (error == null) error = roomError("Hygienist", plan.getHygienistMean(), plan.getHygienistVariance());
+			if (error == null) error = roomError("Dentist", plan.getDentistMean(), plan.getDentistVariance());
+			return error;
+
 		} catch (NumberFormatException e) {
-			startButton.setDisable(true);
+			return "Every field must be a number (Delay: a whole number).";
 		}
 	}
 
-	private static boolean validDist(TextField mean, TextField variance) {
-		return Double.parseDouble(mean.getText().trim()) > 0
-				&& Double.parseDouble(variance.getText().trim()) >= 0;
+	private String roomError(String room, TextField mean, TextField variance) {
+		if (read(mean) <= 0)
+			return room + ": mean must be greater than 0.";
+		if (read(variance) < 0)
+			return room + ": variance must be 0 or more.";
+		return null;
+	}
+
+	private double read(TextField field) {
+		double x = Double.parseDouble(field.getText().trim());
+		if (Double.isNaN(x) || Double.isInfinite(x)) {
+			throw new NumberFormatException("not a finite number");
+		}
+		return x;
 	}
 
 	public double getArrivalInterval() { return Double.parseDouble(startArrivalInt.getText().trim()); }
@@ -237,13 +302,6 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	public double getToothPainShare()  { return Double.parseDouble(toothPain.getText().trim()) / 100; }
 
-
-	@Override
-	public void setEndingTime(double time) {
-    	if (results != null) {
-        	results.setText(new DecimalFormat("#0.00").format(time));
-    	}
-	}
 
 	@Override
 	public void updateRunningProgressSection(double time, int arrived, int inside, int finished) {
@@ -294,6 +352,22 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	@Override
 	public void showReasons(int checkUp, int cleaning, int pain) {
-    	ResultScreen.setReasonTable(checkUp, cleaning, pain);
+    	resultScreen.getResults().setReasonTable(checkUp, cleaning, pain);
+	}
+
+	@Override
+	public void showServicePointsTable(List<ServicePoint> servicePointsValues,  double totalTime) {
+		resultScreen.getResults().setServicePointsTable(servicePointsValues, totalTime);
+	}
+
+	@Override
+	public void showTimeStats(int arrivedCount, int finishedCount, double totalWaitingTime, double totalTimeInClinic, double lastDepartureTime, double closingTime) {
+		resultScreen.getResults().setTimeStats(arrivedCount, finishedCount, totalWaitingTime, totalTimeInClinic, lastDepartureTime, closingTime);
+	}
+
+	/** Called when the run is over (also after Skip to the end). */
+	@Override
+	public void showResultsScreen() {
+		stage.getScene().setRoot(resultScreen);
 	}
 }
