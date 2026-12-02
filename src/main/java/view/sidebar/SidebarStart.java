@@ -11,12 +11,17 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 
-/** The sidebar of the Set up screen: the settings and the Start button. */
+/**
+ * The sidebar of the Set up screen: the settings and the Start button.
+ */
 public class SidebarStart extends VBox {
 
-    @FXML private TextField simuTime, simuDelay, simuArrivalInt, checkUp, toothPain;
-    @FXML private Label cleaning;
-    @FXML private Button startButton;
+    @FXML
+    private TextField simuTime, simuDelay, simuArrivalInt, checkUp, toothPain;
+    @FXML
+    private Label cleaning, errorLabel;
+    @FXML
+    private Button startButton;
 
     public SidebarStart() {
         FXMLLoader loader = new FXMLLoader(SidebarStart.class.getResource("/fxml/SideBarStart.fxml"));
@@ -53,6 +58,8 @@ public class SidebarStart extends VBox {
     public Label getCleaning() {
         return cleaning;
     }
+
+    public Label getErrorLabel() { return errorLabel; }
 
     public Button getStartButton() {
         return startButton;

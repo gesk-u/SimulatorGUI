@@ -53,6 +53,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private TextField toothPain;
 	private Label cleaning;
 	private Button startButton;
+	private Label errorLabel;
 
 	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
 
@@ -124,6 +125,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			});
 
 			startButton = startSidebar.getStartButton();
+			errorLabel = startSidebar.getErrorLabel();
 
 			ClinicPlanSetup plan = startScreen.getPlan();
 			for (TextField f : List.of(
@@ -165,6 +167,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 			
 	        primaryStage.setScene(scene);
+			validate();
 	        primaryStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
@@ -212,28 +215,54 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	}
 
 	private void validate() {
+		if (startButton == null || startScreen == null || errorLabel == null) return;
+		String error = findError();
+		startButton.setDisable(error != null);
+		errorLabel.setText(error == null ? "" : error);
+		errorLabel.setVisible(error != null);
+		errorLabel.setManaged(error != null);
+	}
+	private String findError() {
 		try {
+			if (read(startTime) <= 0)
+				return "Simulation time must be greater than 0.";
+			if (Long.parseLong(startDelay.getText().trim()) < 0)
+				return "Delay must be 0 or more.";
+			if (read(startArrivalInt) <= 0)
+				return "New patient interval must be greater than 0.";
+
+			double check = read(checkUp);
+			double pain = read(toothPain);
+			if (check < 0 || pain < 0 || check + pain > 100)
+				return "Check-up and tooth pain must be 0 or more, and 100% or less together.";
+
 			ClinicPlanSetup plan = startScreen.getPlan();
-			double check = Double.parseDouble(checkUp.getText().trim());
-			double pain = Double.parseDouble(toothPain.getText().trim());
-			boolean ok = Double.parseDouble(startTime.getText().trim()) > 0
-					&& Long.parseLong(startDelay.getText().trim()) >= 0
-					&& Double.parseDouble(startArrivalInt.getText().trim()) > 0
-					&& check >= 0 && pain >= 0 && check + pain <= 100
-					&& validDist(plan.getCheckInMean(), plan.getCheckInVariance())
-					&& validDist(plan.getPaymentMean(), plan.getPaymentVariance())
-					&& validDist(plan.getXrayMean(), plan.getXrayVariance())
-					&& validDist(plan.getHygienistMean(), plan.getHygienistVariance())
-					&& validDist(plan.getDentistMean(), plan.getDentistVariance());
-			startButton.setDisable(!ok);
+			String error = roomError("Reception check-in", plan.getCheckInMean(), plan.getCheckInVariance());
+			if (error == null) error = roomError("Reception payment", plan.getPaymentMean(), plan.getPaymentVariance());
+			if (error == null) error = roomError("X-ray", plan.getXrayMean(), plan.getXrayVariance());
+			if (error == null) error = roomError("Hygienist", plan.getHygienistMean(), plan.getHygienistVariance());
+			if (error == null) error = roomError("Dentist", plan.getDentistMean(), plan.getDentistVariance());
+			return error;
+
 		} catch (NumberFormatException e) {
-			startButton.setDisable(true);
+			return "Every field must be a number (Delay: a whole number).";
 		}
 	}
 
-	private static boolean validDist(TextField mean, TextField variance) {
-		return Double.parseDouble(mean.getText().trim()) > 0
-				&& Double.parseDouble(variance.getText().trim()) >= 0;
+	private String roomError(String room, TextField mean, TextField variance) {
+		if (read(mean) <= 0)
+			return room + ": mean must be greater than 0.";
+		if (read(variance) < 0)
+			return room + ": variance must be 0 or more.";
+		return null;
+	}
+
+	private double read(TextField field) {
+		double x = Double.parseDouble(field.getText().trim());
+		if (Double.isNaN(x) || Double.isInfinite(x)) {
+			throw new NumberFormatException("not a finite number");
+		}
+		return x;
 	}
 
 	public double getArrivalInterval() { return Double.parseDouble(startArrivalInt.getText().trim()); }
