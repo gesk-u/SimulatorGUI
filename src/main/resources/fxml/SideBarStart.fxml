@@ -57,6 +57,8 @@
     </VBox>
 
     <Region VBox.vgrow="ALWAYS"/>
+    <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"
+           maxWidth="Infinity" visible="false" managed="false"/>
     <Button fx:id="startButton" styleClass="start-button" maxWidth="Infinity"
             text="S T A R T   S I M U L A T I O N"/>
 
