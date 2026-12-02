@@ -84,9 +84,23 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 			runningScreen = new SetupScreenRunning();
 
 			SidebarRunning runningSidebar = runningScreen.getSidebar();
+
+			runningSidebar.getSlowButton().setOnAction(e -> {
+				controller.decreaseSpeed();
+				runningSidebar.getDelay().setText(controller.getCurrentDelay() + " ms");
+			});
+
+			runningSidebar.getSpeedUpButton().setOnAction(e -> {
+				controller.increaseSpeed();
+				runningSidebar.getDelay().setText(controller.getCurrentDelay() + " ms");
+			});
+
 			runningSidebar.getSkipButton().setOnAction(e -> {
 				controller.skipToEnd();
 				runningSidebar.getDelay().setText("0 ms");
+				runningSidebar.getSlowButton().setDisable(true);
+				runningSidebar.getSpeedUpButton().setDisable(true);
+				runningSidebar.getSkipButton().setDisable(true);
 			});
 
 			// LEFT: the sidebar inside that screen
@@ -126,8 +140,9 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				if (startButton.isDisabled()) {
 					return;
 				}
-				runningSidebar.getSkipButton().setDisable(false);
-				controller.startSimulation();
+				runningSidebar.getSlowButton().setDisable(false);
+				runningSidebar.getSpeedUpButton().setDisable(false);
+				runningSidebar.getSkipButton().setDisable(false);				controller.startSimulation();
 				primaryStage.getScene().setRoot(runningScreen);
 				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
 				runningSidebar.getSimuTime().setText(new DecimalFormat("#0.##").format(getTime()) + " min");
