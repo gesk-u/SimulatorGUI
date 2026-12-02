@@ -27,15 +27,23 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 		((Thread) engine).start();
 		//((Thread)engine).run(); // Never like this, why?
 	}
-	
+
 	@Override
-	public void decreaseSpeed() { // hidastetaan moottorisäiettä
-		engine.setDelay((long)(engine.getDelay()*1.10));
+	public void decreaseSpeed() {
+		if (engine == null) return;
+		long d = engine.getDelay();
+		engine.setDelay(Math.max(d + 1, (long)(d * 1.10)));
 	}
 
 	@Override
-	public void increaseSpeed() { // nopeutetaan moottorisäiettä
-		engine.setDelay((long)(engine.getDelay()*0.9));
+	public void increaseSpeed() {
+		if (engine == null) return;
+		engine.setDelay((long)(engine.getDelay() * 0.9));
+	}
+
+	@Override
+	public long getCurrentDelay() {
+		return engine == null ? 0 : engine.getDelay();
 	}
 	@Override
 	public void skipToEnd() {
