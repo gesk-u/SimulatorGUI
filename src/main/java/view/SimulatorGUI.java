@@ -18,6 +18,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import simu.framework.Trace;
 import simu.framework.Trace.Level;
+import simu.model.ServicePoint;
 import simu.model.ServicePointType;
 import simu.model.SimulationParams;
 import simu.model.VisitReason;
@@ -28,8 +29,10 @@ import view.sidebar.SidebarRunning;
 import view.sidebar.SidebarStart;
 
 import view.clinic.ClinicPlanRunning;
+import view.sidebar.SidebarResult;
 
 import view.screen.SetupScreen;
+import view.screen.SetupScreenResults;
 import view.screen.SetupScreenRunning;
 
 import view.theme.Assets;
@@ -42,6 +45,8 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 	private SetupScreenRunning runningScreen; // implements IVisualisation
 	private SetupScreen startScreen;
+	private SetupScreenResults resultScreen;
+	private Stage stage;
 
 	// UI STart Components:
 		// Start Side Bar
@@ -52,13 +57,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	private TextField checkUp;
 	private TextField toothPain;
 	private Label cleaning;
+
 	private Button startButton;
 	private Label errorLabel;
 
-	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
 
-	private Label results;
-	
+	// UI Running Components: read from runningScreen (getClock(), getDayBar(), ...)
 
 
 	@Override
@@ -79,10 +83,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
             });
 
 			primaryStage.setTitle("Simulator");
+			stage = primaryStage;
 
 			// The whole Set up screen (sidebar + scrolling main part) comes from SetupScreenStart.fxml
 			startScreen = new SetupScreen();
 			runningScreen = new SetupScreenRunning();
+			resultScreen = new SetupScreenResults();
 
 			SidebarRunning runningSidebar = runningScreen.getSidebar();
 
@@ -137,27 +143,12 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 				f.textProperty().addListener((o, a, b) -> validate());
 			}
 
-			startButton.setOnAction(event -> {
-				validate();
-				if (startButton.isDisabled()) {
-					return;
-				}
-				runningSidebar.getSlowButton().setDisable(false);
-				runningSidebar.getSpeedUpButton().setDisable(false);
-				runningSidebar.getSkipButton().setDisable(false);				controller.startSimulation();
-				primaryStage.getScene().setRoot(runningScreen);
-				runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
-				runningSidebar.getSimuTime().setText(new DecimalFormat("#0.##").format(getTime()) + " min");
-				runningSidebar.getArrivalInt().setText(new DecimalFormat("#0.##").format(getArrivalInterval()) + " min");
-				runningSidebar.getDelay().setText(getDelay() + " ms");
+			startButton.setOnAction(event -> runSimulation());
 
-				double check = Double.parseDouble(checkUp.getText().trim());
-				double pain  = Double.parseDouble(toothPain.getText().trim());
-				DecimalFormat pct = new DecimalFormat("#0.##");
-				runningSidebar.getCheckUp().setText(pct.format(check) + "%");
-				runningSidebar.getToothPain().setText(pct.format(pain) + "%");
-				runningSidebar.getCleaning().setText(pct.format(100 - check - pain) + "%");
-			});
+			// Results screen: back to the settings, or the same settings once more
+			SidebarResult resultSidebar = resultScreen.getSidebar();
+			resultSidebar.getSettingsButton().setOnAction(e -> stage.getScene().setRoot(startScreen));
+			resultSidebar.getRunButton().setOnAction(e -> runSimulation());
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
 			double width  = Math.min(1284, bounds.getWidth());
@@ -172,6 +163,46 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+	}
+
+	/** Starts a run with the settings on the Set up screen (Start and Run again). */
+	private void runSimulation() {
+		validate();
+		if (startButton.isDisabled()) {
+			return;
+		}
+		SidebarRunning runningSidebar = runningScreen.getSidebar();
+		runningSidebar.getSlowButton().setDisable(false);
+		runningSidebar.getSpeedUpButton().setDisable(false);
+		runningSidebar.getSkipButton().setDisable(false);
+
+		controller.startSimulation();
+		stage.getScene().setRoot(runningScreen);
+
+		DecimalFormat num = new DecimalFormat("#0.##");
+		String time = num.format(getTime()) + " min";
+		String interval = num.format(getArrivalInterval()) + " min";
+		double check = Double.parseDouble(checkUp.getText().trim());
+		double pain  = Double.parseDouble(toothPain.getText().trim());
+		String checkText = num.format(check) + "%";
+		String painText = num.format(pain) + "%";
+		String cleaningText = num.format(100 - check - pain) + "%";
+
+		runningScreen.getClockOf().setText("of " + new DecimalFormat("#0").format(getTime()) + " min");
+		runningSidebar.getSimuTime().setText(time);
+		runningSidebar.getArrivalInt().setText(interval);
+		runningSidebar.getDelay().setText(getDelay() + " ms");
+		runningSidebar.getCheckUp().setText(checkText);
+		runningSidebar.getToothPain().setText(painText);
+		runningSidebar.getCleaning().setText(cleaningText);
+
+		// the Results sidebar shows the same settings
+		SidebarResult resultSidebar = resultScreen.getSidebar();
+		resultSidebar.getSimuTime().setText(time);
+		resultSidebar.getArrivalInt().setText(interval);
+		resultSidebar.getCheckUp().setText(checkText);
+		resultSidebar.getToothPain().setText(painText);
+		resultSidebar.getCleaning().setText(cleaningText);
 	}
 
 	private void updateCleaning() {
@@ -273,13 +304,6 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 
 	@Override
-	public void setEndingTime(double time) {
-    	if (results != null) {
-        	results.setText(new DecimalFormat("#0.00").format(time));
-    	}
-	}
-
-	@Override
 	public void updateRunningProgressSection(double time, int arrived, int inside, int finished) {
 		runningScreen.getClock().setText(new DecimalFormat("#0").format(time));
 		runningScreen.getArrived().setText(String.valueOf(arrived));
@@ -324,5 +348,26 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	/* JavaFX-application (UI) start-up */
 	public static void main(String[] args) {
 		launch(args);
+	}
+
+	@Override
+	public void showReasons(int checkUp, int cleaning, int pain) {
+    	resultScreen.getResults().setReasonTable(checkUp, cleaning, pain);
+	}
+
+	@Override
+	public void showServicePointsTable(List<ServicePoint> servicePointsValues,  double totalTime) {
+		resultScreen.getResults().setServicePointsTable(servicePointsValues, totalTime);
+	}
+
+	@Override
+	public void showTimeStats(int arrivedCount, int finishedCount, double totalWaitingTime, double totalTimeInClinic, double lastDepartureTime, double closingTime) {
+		resultScreen.getResults().setTimeStats(arrivedCount, finishedCount, totalWaitingTime, totalTimeInClinic, lastDepartureTime, closingTime);
+	}
+
+	/** Called when the run is over (also after Skip to the end). */
+	@Override
+	public void showResultsScreen() {
+		stage.getScene().setRoot(resultScreen);
 	}
 }

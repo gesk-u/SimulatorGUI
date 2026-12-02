@@ -466,3 +466,125 @@
     -fx-padding: 0;
     -fx-background-insets: 0;
 }
+
+
+/* ===== Results screen ===== */
+
+.results {
+    -fx-padding: 32px;
+    -fx-spacing: 32px;
+}
+
+/* Top: headline and averages on the left, the creature on the right */
+.result-header {
+    -fx-spacing: 16px;
+    -fx-alignment: center-left;
+}
+
+.result-summary {
+    -fx-spacing: 28px;
+}
+
+.result-heading {
+    -fx-spacing: 6px;
+}
+
+/* "30 ARRIVED, 30 FINISHED" */
+.result-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 34px;
+}
+
+/* "The last patient left at ..." */
+.result-text {
+    -fx-text-fill: #3A3129;
+    -fx-max-width: 560px;
+}
+
+/* The two averages side by side */
+.result-averages {
+    -fx-spacing: 64px;
+}
+
+.result-average {
+    -fx-spacing: 4px;
+}
+
+/* "19.6 min": the number and the unit on one baseline */
+.result-number-row {
+    -fx-spacing: 8px;
+    -fx-alignment: baseline-left;
+}
+
+/* "19.6" */
+.result-number {
+    -fx-font-weight: bold;
+    -fx-font-size: 60px;
+}
+
+/* "min" */
+.result-unit {
+    -fx-text-fill: #3A3129;
+}
+
+/* The hovering creature: 260 px wide, 9:7 */
+.result-creature {
+    -fx-pref-width: 260px;
+    -fx-min-width: 260px;
+    -fx-pref-height: 202px;
+}
+
+/* "PATIENTS BY REASON", "SERVICE POINTS, BUSIEST FIRST" */
+.result-section {
+    -fx-spacing: 14px;
+}
+
+/* "11" in "11 check-up" */
+.reason-count {
+    -fx-font-weight: bold;
+}
+
+/* --- Service point table --- */
+
+.sp-table {
+    -fx-background-color: #FBF6E6;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 4px;
+}
+
+/* Sand behind the header row */
+.sp-head {
+    -fx-background-color: #E0D4B4;
+}
+
+.sp-head-cell {
+    -fx-font-weight: bold;
+    -fx-padding: 12px 20px 12px 20px;
+}
+
+.sp-cell {
+    -fx-padding: 14px 20px 14px 20px;
+}
+
+/* "Dentist", "Hygienist" ... */
+.sp-name {
+    -fx-font-weight: bold;
+}
+
+/* The thin line above each row */
+.sp-row-line {
+    -fx-border-color: #1B1714 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Utilization: the busy bar and "71.3%" */
+.sp-busy {
+    -fx-spacing: 14px;
+    -fx-alignment: center-left;
+}
+
+.sp-busy-value {
+    -fx-font-weight: bold;
+    -fx-min-width: 52px;
+    -fx-alignment: center-right;
+}
