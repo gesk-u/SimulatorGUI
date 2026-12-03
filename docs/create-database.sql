@@ -175,9 +175,17 @@ JOIN simulation_run r ON r.run_id = sp.run_id;
 
 
 -- ---------------------------------------------------------------------
---  Optional: a user for the app, so it does not log in as root.
---  Change the password before you use it.
+--  A user for the app, so it does not log in as root.
+--  Run this part as root. Change the password before you run it.
+--  'localhost' works only when the Java app runs on the same VM as the
+--  database; if it connects from another machine, use 'appuser'@'%'.
 -- ---------------------------------------------------------------------
--- CREATE USER IF NOT EXISTS 'simulator'@'localhost' IDENTIFIED BY 'change-me';
--- GRANT SELECT, INSERT, UPDATE, DELETE ON dental_clinic_sim.* TO 'simulator'@'localhost';
--- FLUSH PRIVILEGES;
+CREATE USER IF NOT EXISTS 'appuser'@'localhost' IDENTIFIED BY 'password';
+
+-- read and write saved runs
+GRANT SELECT, INSERT, UPDATE, DELETE ON dental_clinic_sim.* TO 'appuser'@'localhost';
+-- change the schema (lets appuser run this script itself next time)
+GRANT CREATE, DROP, ALTER, INDEX, REFERENCES, CREATE VIEW, SHOW VIEW
+    ON dental_clinic_sim.* TO 'appuser'@'localhost';
+
+FLUSH PRIVILEGES;
