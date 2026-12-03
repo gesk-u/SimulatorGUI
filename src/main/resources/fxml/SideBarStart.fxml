@@ -12,7 +12,7 @@
 <fx:root type="javafx.scene.layout.VBox" styleClass="side" spacing="22" stylesheets="@../css/clinic.css"
          xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <Label styleClass="side-title" maxWidth="Infinity"
-           text="D E N T A L   C L I N I C&#10;S I M U L A T O R"/>
+           text="D E N T A L  C L I N I C&#10;S I M U L A T O R"/>
 
     <VBox spacing="10">
          <VBox spacing="2">
