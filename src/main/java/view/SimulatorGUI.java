@@ -152,7 +152,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 
 			Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
 			double width  = Math.min(1284, bounds.getWidth());
-			double height = Math.min(900,  bounds.getHeight());
+			double height = Math.min(900, bounds.getHeight());
 
 			Scene scene = new Scene(startScreen, width, height);
 
