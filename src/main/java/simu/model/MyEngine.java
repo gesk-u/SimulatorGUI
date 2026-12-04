@@ -4,6 +4,7 @@ import controller.IControllerMtoV;
 import eduni.distributions.Negexp;
 import eduni.distributions.Normal;
 import simu.framework.*;
+import simu.data.RunRepository;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -25,10 +26,12 @@ public class MyEngine extends Engine {
 	private double totalWaitingTime = 0;
 	private double lastDepartureTime = 0;
 	private final Map<VisitReason, Integer> finishedByReason = new EnumMap<>(VisitReason.class);
-
+	private final SimulationParams params;
+	private final RunRepository repository = new RunRepository();
 
 	public MyEngine(IControllerMtoV controller, SimulationParams p) {
 		super(controller);
+		this.params = p;
 		this.probCheckup = p.probCheckup();
 		this.probToothPain = p.probToothPain();
 
@@ -185,5 +188,8 @@ public class MyEngine extends Engine {
 					p.getName(), p.getServed(), p.getAverageWaitingTime(),
 					p.getMaxQueueLength(), p.getUtilization(totalTime) * 100);
 		}
+		repository.save(params, getSimulationTime(), arrivedCount, finishedCount,
+				totalWaitingTime, totalTimeInClinic, lastDepartureTime, totalTime,
+				finishedByReason, servicePoints);
 	}
 }
