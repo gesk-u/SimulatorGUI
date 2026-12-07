@@ -69,16 +69,16 @@ public class ServicePoint {
 		eventList.add(new Event(eventTypeScheduled, Clock.getInstance().getClock() + serviceTime));
 	}
 
-	/** The reason of the patient being served now, or null if the room is free. */
-	public VisitReason getInServiceReason() {
-    	return reserved && !queue.isEmpty() ? queue.getFirst().getReason() : null;
+	/** The patient being served now, or null if the room is free. */
+	public Patient getInService() {
+    	return reserved && !queue.isEmpty() ? Patient.of(queue.getFirst()) : null;
 	}
 
-	/** The reasons of the patients waiting in line, without the one being served. */
-	public List<VisitReason> getWaitingReasons() {
-		List<VisitReason> list = new ArrayList<>();
+	/** The patients waiting in line, first in line first, without the one being served. */
+	public List<Patient> getWaiting() {
+		List<Patient> list = new ArrayList<>();
 		for (int i = reserved ? 1 : 0; i < queue.size(); i++) {   // queue.get(0) is in service while reserved
-			list.add(queue.get(i).getReason());
+			list.add(Patient.of(queue.get(i)));
 		}
 		return list;
 	}

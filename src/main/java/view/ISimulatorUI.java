@@ -4,7 +4,7 @@ import java.util.List;
 
 import simu.model.ServicePoint;
 import simu.model.ServicePointType;
-import simu.model.VisitReason;
+import simu.model.Patient;
 import simu.model.SimulationParams;
 
 
@@ -14,7 +14,7 @@ public interface ISimulatorUI {
 	public long getDelay();
 	
 	// Controller gives Engine produced results to the UI
-	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+	public void updateRoom(ServicePointType room, Patient inService, List<Patient> waiting,
                        double busy, int served, double avgWait);
 	public void updateRunningProgressSection(double time, int arrived, int inside, int finished);
 	public void showReasons(int checkUp, int cleaning, int pain);

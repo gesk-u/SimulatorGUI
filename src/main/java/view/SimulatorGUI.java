@@ -21,7 +21,7 @@ import simu.framework.Trace.Level;
 import simu.model.ServicePoint;
 import simu.model.ServicePointType;
 import simu.model.SimulationParams;
-import simu.model.VisitReason;
+import simu.model.Patient;
 import javafx.geometry.Rectangle2D;
 
 import view.clinic.ClinicPlanSetup;
@@ -310,12 +310,14 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 		runningScreen.getInside().setText(String.valueOf(inside));
 		runningScreen.getFinished().setText(String.valueOf(finished));
 		runningScreen.showDayProgress(runningScreen.getDayBar(), time, getTime());
+		runningScreen.followCounts(arrived, finished);
 	}
 
 	@Override
-	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+	public void updateRoom(ServicePointType room, Patient inService, List<Patient> waiting,
                        double busy, int served, double avgWait) {
 		ClinicPlanRunning plan = runningScreen.getPlan();
+		runningScreen.followQueue(room, waiting.size());
 		switch (room) {
 			case XRAY:
 				plan.showXray(busy, served, avgWait);
@@ -368,6 +370,7 @@ public class SimulatorGUI extends Application implements ISimulatorUI {
 	/** Called when the run is over (also after Skip to the end). */
 	@Override
 	public void showResultsScreen() {
+		runningScreen.settleFrame();
 		stage.getScene().setRoot(resultScreen);
 	}
 }

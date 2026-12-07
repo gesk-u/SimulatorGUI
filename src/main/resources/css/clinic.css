@@ -358,6 +358,53 @@
     -fx-min-height: 123px;
 }
 
+/* ===== Queues while running: at most 3 numbered teeth and "+N" for the rest ===== */
+.queue {
+    -fx-padding: 16px 0 0 0;      /* the corridor's top padding: just under the door */
+    -fx-spacing: 6px;
+}
+
+/* The reception queue stands in the Entrance, against the reception's left door */
+.queue-reception {
+    -fx-padding: 0 12px 0 0;
+}
+
+/* The patient's number, on the tooth's crown (in the queues and on the seats) */
+.tooth-number {
+    -fx-font-family: "Courier Prime";   /* its bold stays heavy when small, like the values in the fields */
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #1B1714;
+}
+
+/* 100 and up: smaller, so three digits still fit on the crown */
+.tooth-number-long {
+    -fx-font-size: 9px;
+}
+
+/* The bigger tooth on a seat */
+.tooth-number-seat {
+    -fx-font-size: 14px;
+}
+
+.tooth-number-seat.tooth-number-long {
+    -fx-font-size: 12px;
+}
+
+/* "+4": the patients after the first 3 */
+.queue-more {
+    -fx-font-family: "Old Standard TT";
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1B1714;
+    -fx-background-color: #FBF6E6;
+    -fx-background-radius: 12px;
+    -fx-border-color: #1B1714;
+    -fx-border-width: 2px;
+    -fx-border-radius: 12px;
+    -fx-padding: 1px 7px 1px 7px;
+}
+
 .entrance {
     -fx-padding: 20px;
     -fx-pref-height: 220px;

@@ -18,6 +18,11 @@ public class Customer {
 	private double totalWaitingTime = 0;
 
 
+	/** Patient numbers start again at 1 (called when a new run starts). */
+	public static void resetIds() {
+		i = 1;
+	}
+
 	public Customer(VisitReason reason) {
 		id = i++;
 		this.reason = reason;

@@ -8,7 +8,7 @@ import simu.framework.IEngine;
 import simu.model.MyEngine;
 import simu.model.ServicePoint;
 import simu.model.ServicePointType;
-import simu.model.VisitReason;
+import simu.model.Patient;
 import view.ISimulatorUI;
 import simu.model.ServicePoint;
 import simu.model.ServicePointType;
@@ -66,7 +66,7 @@ public class Controller implements IControllerVtoM, IControllerMtoV {   // NEW
 	}
 
 	@Override
-	public void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+	public void updateRoom(ServicePointType room, Patient inService, List<Patient> waiting,
                        double busy, int served, double avgWait) {
     	Platform.runLater(() -> ui.updateRoom(room, inService, waiting, busy, served, avgWait));
 	}

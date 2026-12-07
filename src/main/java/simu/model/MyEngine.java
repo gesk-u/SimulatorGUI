@@ -31,6 +31,7 @@ public class MyEngine extends Engine {
 
 	public MyEngine(IControllerMtoV controller, SimulationParams p) {
 		super(controller);
+		Customer.resetIds();   // every run starts again at patient 1
 		this.params = p;
 		this.probCheckup = p.probCheckup();
 		this.probToothPain = p.probToothPain();
@@ -132,8 +133,8 @@ public class MyEngine extends Engine {
 		for (Map.Entry<ServicePointType, ServicePoint> e : servicePoints.entrySet()) {
 			ServicePoint p = e.getValue();
 			controller.updateRoom(e.getKey(),
-					p.getInServiceReason(),                    // who sits on the seat (or null)
-					p.getWaitingReasons(),                     // who waits in the corridor
+					p.getInService(),                          // who sits on the seat (or null)
+					p.getWaiting(),                            // who waits in the corridor
 					Math.min(1.0, p.getUtilization(now)),      // busy 0.0–1.0
 					p.getServed(),
 					p.getAverageWaitingTime());
