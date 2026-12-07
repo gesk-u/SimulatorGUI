@@ -1,11 +1,16 @@
 package view.theme;
 
 import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 
 public class Assets {
+
+    /** Every picture is loaded once and then reused. */
+    private static final Map<String, Image> IMAGES = new HashMap<>();
 
     /** Puts a thin space between letters, because JavaFX CSS has no letter-spacing: "DENTIST" -> "D E N T I S T". */
     public static String spaced(String text) {
@@ -13,6 +18,10 @@ public class Assets {
     }
 
     public static Image image(String path) {
+        return IMAGES.computeIfAbsent(path, Assets::loadImage);
+    }
+
+    private static Image loadImage(String path) {
         InputStream stream = Assets.class.getResourceAsStream(path);
 
         if (stream == null) {

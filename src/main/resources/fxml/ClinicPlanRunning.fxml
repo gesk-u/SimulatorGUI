@@ -82,29 +82,23 @@
     </Room>
 
     <!-- ===== Row 1: corridor, 3 columns wide (walking patients go here) ===== -->
-    <VBox fx:id="corridor" styleClass="corridor" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="1">
-      <children>
-         <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
-            <children>
-               <Label fx:id="xrayQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
-               <Label fx:id="dentistQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" HBox.hgrow="ALWAYS" />
-               <Label fx:id="hygienistQueue" alignment="CENTER" maxWidth="1.7976931348623157E308" text="No one waiting" HBox.hgrow="ALWAYS" />
-            </children>
-         </HBox>
-      </children></VBox>
+    <VBox fx:id="corridor" styleClass="corridor" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="1"/>
+
+    <!-- ===== Row 1: the queues, one per column, so each line starts right under its room's door.
+         They lie on top of the corridor; ClinicPlanRunning fills them with numbered teeth. ===== -->
+    <HBox fx:id="xrayQueue"      styleClass="queue" alignment="CENTER" maxHeight="-Infinity" GridPane.valignment="TOP" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+    <HBox fx:id="dentistQueue"   styleClass="queue" alignment="CENTER" maxHeight="-Infinity" GridPane.valignment="TOP" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    <HBox fx:id="hygienistQueue" styleClass="queue" alignment="CENTER" maxHeight="-Infinity" GridPane.valignment="TOP" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
     <!-- ===== Row 2: Entrance ===== -->
     <VBox styleClass="entrance" GridPane.columnIndex="0" GridPane.rowIndex="2">
-      <Label fx:id="receptionQueue" alignment="CENTER_RIGHT" contentDisplay="TOP" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="27.0" prefWidth="45.0" text="No one waiting" VBox.vgrow="ALWAYS">
-         <VBox.margin>
-            <Insets />
-         </VBox.margin>
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
-      </Label>
         <Label styleClass="entrance-label" text="Entrance" />
     </VBox>
+
+    <!-- The reception queue lies on the Entrance, against the reception's door (its left wall, centred),
+         so the first in line stands right at the door. -->
+    <HBox fx:id="receptionQueue" styleClass="queue, queue-reception" alignment="CENTER_RIGHT"
+          GridPane.columnIndex="0" GridPane.rowIndex="2"/>
 
     <!-- ===== Row 2: Reception, 2 columns wide; here the seat is on the left ===== -->
     <Room fx:id="reception" sideAlignment="TOP_LEFT" styleClass="reception, running" title="Reception" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2">

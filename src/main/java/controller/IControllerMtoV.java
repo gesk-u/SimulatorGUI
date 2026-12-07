@@ -5,14 +5,14 @@ import java.util.Map;
 
 import simu.model.ServicePoint;
 import simu.model.ServicePointType;
-import simu.model.VisitReason;
+import simu.model.Patient;
 
 /* interface for the engine */
 public interface IControllerMtoV {
 
 	public void visualiseCustomer();
 
-	void updateRoom(ServicePointType room, VisitReason inService, List<VisitReason> waiting,
+	void updateRoom(ServicePointType room, Patient inService, List<Patient> waiting,
                 double busy, int served, double avgWait);
 	void updateRunningProgressSection(double time, int arrived, int inside, int finished);
 
