@@ -27,7 +27,7 @@ public class RunRepository {
                      Map<VisitReason, Integer> finishedByReason,
                      Map<ServicePointType, ServicePoint> servicePoints) {
         if (URL == null || USER == null || PASSWORD == null) {
-            System.err.println("Database settings not found: create a .env file (see .env.example).");
+            System.err.println("Database settings not found: create a .env file");
             return;
         }
         try (Connection c = DriverManager.getConnection(URL, USER, PASSWORD)) {
